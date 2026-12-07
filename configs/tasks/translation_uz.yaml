@@ -1,0 +1,7 @@
+# FLORES-200 devtest, Uzbek to and from English and Russian. Scored with chrF++.
+task: translation
+dataset: translation_flores_devtest.json
+max_tokens: 1024
+options:
+  directions: [uz_en, en_uz, uz_ru, ru_uz]
+  eval_splits: [devtest]

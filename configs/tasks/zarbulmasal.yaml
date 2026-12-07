@@ -1,0 +1,3 @@
+# Folk riddles: the model names the answer.
+dataset: zarbulmasal.json
+max_tokens: 256

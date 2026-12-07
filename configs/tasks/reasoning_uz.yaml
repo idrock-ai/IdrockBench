@@ -1,0 +1,7 @@
+# Logic puzzles translated from LiveBench. Long answers, so a longer budget and timeout.
+task: reasoning
+dataset: reasoning_uz.json
+max_tokens: 8192
+reasoning: "off"
+concurrency: 4
+timeout: 1200

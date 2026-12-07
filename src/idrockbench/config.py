@@ -86,6 +86,7 @@ class SuiteConfig:
     description: str = ""
     require_complete: bool = True
     reported: list[str] = field(default_factory=list)
+    models: list[str] = field(default_factory=list)
 
     @classmethod
     def load(cls, name: str) -> SuiteConfig:

@@ -1,0 +1,3 @@
+# Folk riddles: the model picks the answer from four.
+dataset: zarbulmasal.json
+max_tokens: 256

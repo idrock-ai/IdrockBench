@@ -6,6 +6,8 @@ organization: Alibaba
 license: apache-2.0
 weights_url: https://huggingface.co/Qwen
 params_b: 0.8
+family: Qwen3.5
+origin: cn
 quantization: ""
 
 reasoning: "off"

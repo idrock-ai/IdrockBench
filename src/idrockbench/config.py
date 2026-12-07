@@ -45,6 +45,8 @@ class ModelConfig:
     license: str = "unknown"
     weights_url: str = ""
     params_b: float | None = None
+    family: str = ""
+    origin: str = ""
     quantization: str = ""
     base_url: str | None = None
     api_key_env: str | None = None

@@ -6,6 +6,8 @@ organization: Google
 license: gemma
 weights_url: https://huggingface.co/google
 params_b: 4
+family: Gemma 4
+origin: us
 quantization: ""
 
 reasoning: "off"

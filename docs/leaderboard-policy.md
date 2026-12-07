@@ -22,7 +22,7 @@ Chance is 25% for four-option multiple choice, about 15.6% for partial-credit re
 
 ## Intervals and ranks
 
-Every cell carries a 95% Wilson interval and its n. Models whose intervals overlap share a rank. Ranks are computed once from the composite and do not change when a reader sorts by another column.
+Every cell carries a 95% Wilson interval and its n. Only models with equal composites share a rank. Ranks are computed once from the composite and do not change when a reader sorts by another column.
 
 ## Flagged cells
 

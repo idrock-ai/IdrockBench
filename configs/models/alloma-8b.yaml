@@ -6,6 +6,8 @@ organization: uzlm
 license: llama3.1
 weights_url: https://huggingface.co/uzlm/alloma-8B-Instruct
 params_b: 8.03
+family: Alloma Instruct
+origin: uz
 
 quantization: ""
 

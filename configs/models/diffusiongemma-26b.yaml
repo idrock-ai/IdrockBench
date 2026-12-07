@@ -6,6 +6,8 @@ organization: Google
 license: apache-2.0
 weights_url: https://huggingface.co/google/diffusiongemma-26B-A4B-it
 params_b: 25.2
+family: DiffusionGemma
+origin: us
 
 quantization: bf16
 

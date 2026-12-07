@@ -2,6 +2,7 @@
 task: reasoning
 dataset: reasoning_uz.json
 max_tokens: 8192
+seed: 42
 reasoning: "off"
 concurrency: 4
 timeout: 1200

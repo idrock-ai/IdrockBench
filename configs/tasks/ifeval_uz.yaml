@@ -1,6 +1,7 @@
 # Instructions a program can check.
 dataset: ifeval_uz.json
 max_tokens: 2560
+seed: 42
 options:
   score_recalibrated: true
   word_count_factor: 1.0

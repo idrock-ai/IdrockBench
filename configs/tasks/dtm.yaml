@@ -1,6 +1,7 @@
 # DTM 2019 university entrance exam, public split. Multiple choice.
 dataset: dtm_public.json
 max_tokens: 1024
+seed: 42
 options:
   shuffle_options: true
   answer_only: true

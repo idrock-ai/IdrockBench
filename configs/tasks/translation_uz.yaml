@@ -2,6 +2,7 @@
 task: translation
 dataset: translation_flores_devtest.json
 max_tokens: 1024
+seed: 42
 options:
   directions: [uz_en, en_uz, uz_ru, ru_uz]
   eval_splits: [devtest]

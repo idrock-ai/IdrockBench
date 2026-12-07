@@ -1,0 +1,19 @@
+---
+interface Props { name: 'search' | 'chevron' | 'menu' | 'close' | 'sun' | 'moon' | 'link' | 'download' | 'table' | 'external' | 'check' | 'arrow'; size?: number; class?: string }
+const { name, size = 16, class: cls = '' } = Astro.props;
+const P = {
+  search: '<circle cx="7" cy="7" r="4.6" fill="none"/><path d="M10.5 10.5 14 14"/>',
+  chevron: '<path d="M4.5 6.5 8 10l3.5-3.5" fill="none"/>',
+  menu: '<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>',
+  close: '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>',
+  sun: '<circle cx="8" cy="8" r="3" fill="none"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/>',
+  moon: '<path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6Z" fill="none"/>',
+  link: '<path d="M6.6 9.4l2.8-2.8M7.2 4.6l.9-.9a2.6 2.6 0 0 1 3.7 3.7l-.9.9M8.8 11.4l-.9.9a2.6 2.6 0 0 1-3.7-3.7l.9-.9" fill="none"/>',
+  download: '<path d="M8 2.5v8M4.6 7.2 8 10.6l3.4-3.4M3 13.5h10" fill="none"/>',
+  table: '<rect x="2.5" y="3" width="11" height="10" rx="1.5" fill="none"/><path d="M2.5 6.5h11M2.5 9.8h11M6.5 6.5V13" fill="none"/>',
+  external: '<path d="M9 3.5h3.5V7M12.3 3.7 7.5 8.5M11 9.5v3H3.5V5h3" fill="none"/>',
+  check: '<path d="M3.5 8.5 6.5 11.5 12.5 5" fill="none"/>',
+  arrow: '<path d="M3 8h10M9 4l4 4-4 4" fill="none"/>',
+};
+---
+<svg class={`ic ${cls}`} width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={P[name]} />

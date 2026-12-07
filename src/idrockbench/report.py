@@ -31,6 +31,33 @@ def load_runs(runs_dir: Path) -> list[dict[str, Any]]:
     return runs
 
 
+def subject_breakdown(entries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Per-subject score, interval and item count, averaged over replicate runs."""
+    collected: dict[str, list[dict[str, Any]]] = {}
+    for entry in entries:
+        subjects = (entry.get("breakdown") or {}).get("subject") or {}
+        for name, cell in subjects.items():
+            if cell.get("accuracy") is not None:
+                collected.setdefault(name, []).append(cell)
+
+    def mean(cells: list[dict[str, Any]], key: str) -> float | None:
+        vals = [c.get(key) for c in cells]
+        if any(v is None for v in vals):
+            return None
+        return sum(vals) / len(vals)
+
+    out: dict[str, dict[str, Any]] = {}
+    for name, cells in collected.items():
+        n = mean(cells, "n")
+        out[name] = {
+            "score": round(mean(cells, "accuracy"), 2),
+            "ci_low": None if mean(cells, "ci_low") is None else round(mean(cells, "ci_low"), 2),
+            "ci_high": None if mean(cells, "ci_high") is None else round(mean(cells, "ci_high"), 2),
+            "n": None if n is None else round(n),
+        }
+    return out
+
+
 def _aggregate(entries: list[dict[str, Any]]) -> dict[str, Any]:
     newest = entries[0]
     key = (newest.get("dataset_sha256"), newest.get("task_version"))
@@ -38,9 +65,12 @@ def _aggregate(entries: list[dict[str, Any]]) -> dict[str, Any]:
             if (e.get("dataset_sha256"), e.get("task_version")) == key
             and (e.get("metrics") or {}).get("primary") is not None]
     if len(same) < 2:
-        return newest
+        cell = dict(newest)
+        cell["subjects"] = subject_breakdown([newest])
+        return cell
 
     cell = dict(newest)
+    cell["subjects"] = subject_breakdown(same)
     cell["metrics"] = dict(newest.get("metrics") or {})
     scores = [e["metrics"]["primary"] for e in same]
     cell["metrics"]["primary"] = round(sum(scores) / len(scores), 2)
@@ -129,6 +159,8 @@ def build_leaderboard(runs_dir: Path, suite: SuiteConfig, output: Path) -> dict[
                 "provisional": coverage < COVERAGE_FLOOR,
                 "at_or_below_chance": bool(diag.get("at_or_below_chance")),
             }
+            if entry.get("subjects"):
+                scores[name]["breakdown"] = entry["subjects"]
             if entry.get("replicates"):
                 scores[name]["replicates"] = entry["replicates"]
                 scores[name]["replicate_range"] = entry["replicate_range"]
@@ -142,7 +174,7 @@ def build_leaderboard(runs_dir: Path, suite: SuiteConfig, output: Path) -> dict[
                 if t in scores and scores[t]["score"] is not None
             ]
             if normalised and (complete or not suite.require_complete):
-                composite = round(sum(normalised) / len(normalised), 2)
+                composite = _composite(normalised)
         if suite.require_complete and not complete:
             composite = None
 
@@ -193,8 +225,8 @@ def build_leaderboard(runs_dir: Path, suite: SuiteConfig, output: Path) -> dict[
             "composite": "Mean of per-task scores normalised against each task's "
                          "random baseline. Shown only for models with a complete "
                          "run over the suite.",
-            "intervals": "95% Wilson intervals. Models whose intervals overlap "
-                         "share a rank.",
+            "intervals": "95% Wilson intervals. Only models with equal "
+                         "composites share a rank.",
             "coverage": f"Cells below {COVERAGE_FLOOR:.0%} scorable items are marked "
                         f"provisional — parse and truncation failures are excluded "
                         f"from the score and reported separately.",
@@ -224,29 +256,25 @@ def _reasoning_summary(run: dict[str, Any], tasks: list[str]) -> dict[str, Any]:
     return {"label": label, "byTask": per_task}
 
 
+def _composite(normalised: list[float]) -> float | None:
+    """Mean of two-decimal scores, in whole hundredths, an exact half rounded up.
+
+    Integer arithmetic keeps this identical to the site (stats.overallIndex),
+    whatever the float summation order or Python version.
+    """
+    if not normalised:
+        return None
+    total = sum(round(v * 100) for v in normalised)
+    n = len(normalised)
+    return ((2 * total + n) // (2 * n)) / 100
+
+
 def _assign_ranks(ranked: list[dict[str, Any]]) -> None:
-    for i, row in enumerate(ranked):
-        row["rank"] = i + 1
-        row["tiedWith"] = []
-    for i, a in enumerate(ranked):
-        for j, b in enumerate(ranked):
-            if i == j:
-                continue
-            if _overlaps(a, b):
-                a["tiedWith"].append(b["model"])
-
-
-def _overlaps(a: dict, b: dict) -> bool:
-    shared = set(a["scores"]) & set(b["scores"])
-    if not shared:
-        return False
-    for task in shared:
-        sa, sb = a["scores"][task], b["scores"][task]
-        if sa.get("ci_low") is None or sb.get("ci_low") is None:
-            continue
-        if sa["ci_high"] < sb["ci_low"] or sb["ci_high"] < sa["ci_low"]:
-            return False
-    return True
+    """Competition ranks by composite: only equal values share a rank."""
+    for row in ranked:
+        row["rank"] = 1 + sum(1 for o in ranked if o["composite"] > row["composite"])
+        row["tiedWith"] = [o["model"] for o in ranked
+                           if o is not row and o["composite"] == row["composite"]]
 
 
 def summarise_run(run_dir: Path) -> str:
@@ -298,21 +326,20 @@ def render_markdown(board: dict[str, Any]) -> str:
             return f"{score['score']:.2f}"
         return "withheld" if task in (model.get("withheld") or {}) else "-"
 
-    lead = tasks[0] if tasks else None
-
-    def sort_key(model: dict[str, Any]) -> float:
-        score = (model.get("scores") or {}).get(lead) if lead else None
-        return -(score or {}).get("score", -1)
+    def sort_key(model: dict[str, Any]) -> tuple[bool, float, str]:
+        composite = model.get("composite")
+        return composite is None, -(composite or 0.0), model["model"]
 
     rows = sorted(board.get("models", []), key=sort_key)
 
     head = "| # | Model | Composite | " + " | ".join(labels) + " | Licence |"
     rule = "|---:|---|---:|" + "---:|" * len(labels) + "---|"
     out = [head, rule]
-    for i, m in enumerate(rows, 1):
-        composite = "-" if m.get("composite") is None else f"{m['composite']:.1f}"
+    for m in rows:
+        rank = "-" if m.get("rank") is None else str(m["rank"])
+        composite = "-" if m.get("composite") is None else f"{m['composite']:.2f}"
         cells = " | ".join(cell(m, t) for t in tasks)
-        out.append(f"| {i} | {m['model']} | {composite} | {cells} | "
+        out.append(f"| {rank} | {m['model']} | {composite} | {cells} | "
                    f"{m.get('license', '')} |")
     return "\n".join(out)
 
@@ -328,5 +355,5 @@ def write_markdown(board: dict[str, Any], path: Path) -> None:
         path.write_text(text.rstrip() + "\n\n" + table + "\n", encoding="utf-8")
         return
     end = text.find("\n\n", start)
-    end = len(text) if end == -1 else end
-    path.write_text(text[:start] + table + text[end:], encoding="utf-8")
+    rest = "\n" if end == -1 else text[end:]
+    path.write_text(text[:start] + table + rest, encoding="utf-8")

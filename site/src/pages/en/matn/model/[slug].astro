@@ -1,0 +1,10 @@
+---
+import ModelView from '../../../../views/ModelView.astro';
+import { loadBoard } from '../../../../lib/board.js';
+
+export function getStaticPaths() {
+  return loadBoard().models.map((m) => ({ params: { slug: m.slug } }));
+}
+const { slug } = Astro.params;
+---
+<ModelView lang="en" slug={slug} />

@@ -1,0 +1,18 @@
+---
+import { t } from '../lib/i18n.js';
+import { fmt } from '../lib/format.js';
+import { SUBJECTS } from '../lib/chartdata.js';
+interface Props { lang: 'uz' | 'en'; board: any; limit?: number }
+const { lang, board, limit } = Astro.props;
+const L = (k: string) => t(lang, k);
+const all = board.models.filter((m) => m.scores.dtm?.breakdown).sort((a, b) => b.scores.dtm.score - a.scores.dtm.score);
+const rows = limit ? all.slice(0, limit) : all;
+---
+<table class="mini-table">
+  <thead><tr><th>{L('table.model')}</th>{SUBJECTS.map((s) => <th class="n">{L(`subject.${s.id}`)}</th>)}</tr></thead>
+  <tbody>
+    {rows.map((m) => (
+      <tr><td>{m.name}</td>{SUBJECTS.map((s) => <td class="n">{fmt(m.scores.dtm.breakdown[s.id]?.score, lang)}</td>)}</tr>
+    ))}
+  </tbody>
+</table>

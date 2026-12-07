@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { t, path } from '../lib/i18n.js';
+import { fmt, fmtInt } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { bestOf } from '../lib/stats.js';
+import { R } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const board = loadBoard();
+---
+<Base lang={lang} view="topshiriqlar" title={L('tasks.title')}>
+  <div class="wrap">
+    <header class="phd">
+      <div>
+        <h1>{L('tasks.title')}</h1>
+        <p class="lede">{L('tasks.sub')}</p>
+      </div>
+    </header>
+    <ol class="tlist">
+      {board.tasks.map((x) => {
+        const best = bestOf(board.models, x.id);
+        const lead = board.models.find((m) => m.scores[x.id] === best);
+        return (
+          <li>
+            <div class="tl-h">
+              <h2><a href={P(R.task(x.slug))}>{L(`task.${x.id}.name`)}</a></h2>
+              <span class="muted">{L(`task.${x.id}.full`)}</span>
+            </div>
+            <p>{L(`task.${x.id}.desc`)}</p>
+            <div class="tl-f">
+              <span>{L('tasks.items', { n: fmtInt(x.items, lang), unit: L(`task.${x.id}.unit`) })}</span>
+              {lead && <span>{L('tasks.leader')}: {lead.name} <b class:list={{ warn: best.provisional }}>{fmt(best.score, lang)}</b></span>}
+              <a class="lnk" href={P(R.task(x.slug))}>{L('task.ranking')} <Icon name="arrow" size={13} /></a>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</Base>

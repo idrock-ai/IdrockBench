@@ -1,7 +1,7 @@
 {
   "suite": "core",
   "suiteDescription": "Tracks whose numbers are considered publishable. A task joins this suite only once its dataset validates clean and its scoring has golden tests.",
-  "generatedAt": "2026-09-02T07:51:27+00:00",
+  "generatedAt": "2026-12-07T16:39:16+00:00",
   "tasks": [
     {
       "id": "dtm",
@@ -37,12 +37,12 @@
       "id": "zarbulmasal_mc",
       "chance": 25.0,
       "version": "1.0",
-      "composited": false
+      "composited": true
     }
   ],
   "notes": {
     "composite": "Mean of per-task scores normalised against each task's random baseline. Shown only for models with a complete run over the suite.",
-    "intervals": "95% Wilson intervals. Models whose intervals overlap share a rank.",
+    "intervals": "95% Wilson intervals. Only models with equal composites share a rank.",
     "coverage": "Cells below 80% scorable items are marked provisional — parse and truncation failures are excluded from the score and reported separately."
   },
   "models": [
@@ -64,7 +64,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 52.32,
+      "composite": 54.83,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -81,7 +81,33 @@
           "task_version": "2.1",
           "dataset_sha256": "3b1168738898",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 55.83,
+              "ci_low": 50.95,
+              "ci_high": 60.6,
+              "n": 403
+            },
+            "matematika": {
+              "score": 49.66,
+              "ci_low": 46.03,
+              "ci_high": 53.28,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 38.3,
+              "ci_low": 33.79,
+              "ci_high": 43.02,
+              "n": 423
+            },
+            "tarix": {
+              "score": 56.97,
+              "ci_low": 52.64,
+              "ci_high": 61.21,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 87.7,
@@ -181,7 +207,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 52.04,
+      "composite": 54.8,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -198,7 +224,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 60.05,
+              "ci_low": 55.19,
+              "ci_high": 64.72,
+              "n": 403
+            },
+            "matematika": {
+              "score": 56.81,
+              "ci_low": 53.18,
+              "ci_high": 60.36,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 46.34,
+              "ci_low": 41.64,
+              "ci_high": 51.1,
+              "n": 423
+            },
+            "tarix": {
+              "score": 63.58,
+              "ci_low": 59.31,
+              "ci_high": 67.65,
+              "n": 508
+            }
+          }
         },
         "reasoning_uz": {
           "score": 67.8,
@@ -298,7 +350,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 48.48,
+      "composite": 50.55,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -315,7 +367,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 60.79,
+              "ci_low": 55.95,
+              "ci_high": 65.44,
+              "n": 403
+            },
+            "matematika": {
+              "score": 51.72,
+              "ci_low": 48.09,
+              "ci_high": 55.33,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 35.46,
+              "ci_low": 31.05,
+              "ci_high": 40.13,
+              "n": 423
+            },
+            "tarix": {
+              "score": 60.9,
+              "ci_low": 56.6,
+              "ci_high": 65.05,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 73.78,
@@ -415,7 +493,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 45.69,
+      "composite": 46.82,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -432,7 +510,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 47.39,
+              "ci_low": 42.57,
+              "ci_high": 52.27,
+              "n": 403
+            },
+            "matematika": {
+              "score": 43.74,
+              "ci_low": 40.18,
+              "ci_high": 47.37,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 36.41,
+              "ci_low": 31.96,
+              "ci_high": 41.1,
+              "n": 423
+            },
+            "tarix": {
+              "score": 55.6,
+              "ci_low": 51.26,
+              "ci_high": 59.86,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 73.56,
@@ -512,9 +616,7 @@
       "temperature": 0.0,
       "provenance": "organiser-run",
       "rank": 4,
-      "tiedWith": [
-        "Qwen3.5 35B"
-      ]
+      "tiedWith": []
     },
     {
       "model": "Qwen3.5 35B",
@@ -534,7 +636,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 42.72,
+      "composite": 43.74,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -551,7 +653,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 46.65,
+              "ci_low": 41.83,
+              "ci_high": 51.53,
+              "n": 403
+            },
+            "matematika": {
+              "score": 46.22,
+              "ci_low": 42.62,
+              "ci_high": 49.85,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 33.33,
+              "ci_low": 29.01,
+              "ci_high": 37.96,
+              "n": 423
+            },
+            "tarix": {
+              "score": 62.87,
+              "ci_low": 58.59,
+              "ci_high": 66.95,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 66.89,
@@ -631,9 +759,7 @@
       "temperature": 0.0,
       "provenance": "organiser-run",
       "rank": 5,
-      "tiedWith": [
-        "Qwen3.8 27B"
-      ]
+      "tiedWith": []
     },
     {
       "model": "Gemma 4 26B",
@@ -653,7 +779,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 42.22,
+      "composite": 43.12,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -670,7 +796,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 50.37,
+              "ci_low": 45.51,
+              "ci_high": 55.23,
+              "n": 403
+            },
+            "matematika": {
+              "score": 47.04,
+              "ci_low": 43.44,
+              "ci_high": 50.68,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 38.77,
+              "ci_low": 34.25,
+              "ci_high": 43.5,
+              "n": 423
+            },
+            "tarix": {
+              "score": 57.4,
+              "ci_low": 53.05,
+              "ci_high": 61.63,
+              "n": 507
+            }
+          }
         },
         "reasoning_uz": {
           "score": 52.0,
@@ -770,7 +922,7 @@
           "zarbulmasal_mc": "default"
         }
       },
-      "composite": 36.75,
+      "composite": 38.56,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -788,6 +940,32 @@
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
           "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 40.77,
+              "ci_low": 36.09,
+              "ci_high": 45.64,
+              "n": 403
+            },
+            "matematika": {
+              "score": 43.19,
+              "ci_low": 39.64,
+              "ci_high": 46.82,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 34.57,
+              "ci_low": 30.19,
+              "ci_high": 39.23,
+              "n": 422
+            },
+            "tarix": {
+              "score": 55.21,
+              "ci_low": 50.87,
+              "ci_high": 59.48,
+              "n": 508
+            }
+          },
           "replicates": 3,
           "replicate_range": [
             43.45,
@@ -902,7 +1080,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 35.33,
+      "composite": 36.44,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -919,7 +1097,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 36.72,
+              "ci_low": 32.16,
+              "ci_high": 41.54,
+              "n": 403
+            },
+            "matematika": {
+              "score": 36.09,
+              "ci_low": 32.68,
+              "ci_high": 39.65,
+              "n": 726
+            },
+            "ona_tili": {
+              "score": 33.33,
+              "ci_low": 29.01,
+              "ci_high": 37.96,
+              "n": 423
+            },
+            "tarix": {
+              "score": 45.58,
+              "ci_low": 41.3,
+              "ci_high": 49.92,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 46.13,
@@ -1019,7 +1223,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 30.67,
+      "composite": 30.74,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -1036,7 +1240,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 36.23,
+              "ci_low": 31.69,
+              "ci_high": 41.03,
+              "n": 403
+            },
+            "matematika": {
+              "score": 34.53,
+              "ci_low": 31.16,
+              "ci_high": 38.05,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 27.66,
+              "ci_low": 23.61,
+              "ci_high": 32.11,
+              "n": 423
+            },
+            "tarix": {
+              "score": 48.72,
+              "ci_low": 44.41,
+              "ci_high": 53.06,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 42.37,
@@ -1136,7 +1366,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 29.47,
+      "composite": 29.14,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -1153,7 +1383,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 31.27,
+              "ci_low": 26.93,
+              "ci_high": 35.95,
+              "n": 403
+            },
+            "matematika": {
+              "score": 30.54,
+              "ci_low": 27.3,
+              "ci_high": 33.98,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 29.08,
+              "ci_low": 24.95,
+              "ci_high": 33.58,
+              "n": 423
+            },
+            "tarix": {
+              "score": 40.47,
+              "ci_low": 36.29,
+              "ci_high": 44.79,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 33.93,
@@ -1253,7 +1509,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 22.37,
+      "composite": 21.75,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -1270,7 +1526,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 31.51,
+              "ci_low": 27.17,
+              "ci_high": 36.21,
+              "n": 403
+            },
+            "matematika": {
+              "score": 31.09,
+              "ci_low": 27.83,
+              "ci_high": 34.54,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 26.95,
+              "ci_low": 22.94,
+              "ci_high": 31.37,
+              "n": 423
+            },
+            "tarix": {
+              "score": 38.7,
+              "ci_low": 34.57,
+              "ci_high": 43.0,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 26.29,
@@ -1350,9 +1632,7 @@
       "temperature": 0.0,
       "provenance": "organiser-run",
       "rank": 11,
-      "tiedWith": [
-        "Gemma 4 E2B"
-      ]
+      "tiedWith": []
     },
     {
       "model": "Gemma 4 E2B",
@@ -1372,7 +1652,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 19.95,
+      "composite": 19.26,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -1389,7 +1669,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 29.28,
+              "ci_low": 25.05,
+              "ci_high": 33.9,
+              "n": 403
+            },
+            "matematika": {
+              "score": 25.31,
+              "ci_low": 22.28,
+              "ci_high": 28.59,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 27.19,
+              "ci_low": 23.17,
+              "ci_high": 31.62,
+              "n": 423
+            },
+            "tarix": {
+              "score": 37.72,
+              "ci_low": 33.62,
+              "ci_high": 42.01,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 14.15,
@@ -1469,9 +1775,7 @@
       "temperature": 0.0,
       "provenance": "organiser-run",
       "rank": 12,
-      "tiedWith": [
-        "Qwen3.5 4B"
-      ]
+      "tiedWith": []
     },
     {
       "model": "Alloma 8B Instruct",
@@ -1491,7 +1795,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 14.8,
+      "composite": 14.39,
       "complete": false,
       "missing": [
         "reasoning_uz"
@@ -1516,7 +1820,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 24.73,
+              "ci_low": 20.6,
+              "ci_high": 29.38,
+              "n": 368
+            },
+            "matematika": {
+              "score": 26.8,
+              "ci_low": 23.61,
+              "ci_high": 30.26,
+              "n": 679
+            },
+            "ona_tili": {
+              "score": 28.06,
+              "ci_low": 23.96,
+              "ci_high": 32.55,
+              "n": 417
+            },
+            "tarix": {
+              "score": 34.87,
+              "ci_low": 30.82,
+              "ci_high": 39.15,
+              "n": 499
+            }
+          }
         },
         "translation_uz": {
           "score": 24.86,
@@ -1582,125 +1912,6 @@
       "temperature": 0.0,
       "provenance": "organiser-run",
       "rank": 13,
-      "tiedWith": [
-        "Nemotron 3.5 Lightning 30B"
-      ]
-    },
-    {
-      "model": "Qwen3.5 2B",
-      "organization": "Alibaba",
-      "license": "apache-2.0",
-      "openWeights": true,
-      "weightsUrl": "https://huggingface.co/Qwen",
-      "quantization": "Q8_0",
-      "reasoning": {
-        "label": "no-think",
-        "byTask": {
-          "dtm": "off",
-          "reasoning_uz": "off",
-          "translation_uz": "off",
-          "ifeval_uz": "off",
-          "zarbulmasal": "off",
-          "zarbulmasal_mc": "off"
-        }
-      },
-      "composite": 13.19,
-      "complete": true,
-      "missing": [],
-      "withheld": {},
-      "scores": {
-        "dtm": {
-          "score": 25.8,
-          "ci_low": 23.96,
-          "ci_high": 27.73,
-          "n": 2062,
-          "n_items": 2062,
-          "coverage": 1.0,
-          "unparsed_rate": 0.0,
-          "chance": 25.0,
-          "task_version": "2.1",
-          "dataset_sha256": "6cca87ac3457",
-          "provisional": false,
-          "at_or_below_chance": false
-        },
-        "reasoning_uz": {
-          "score": 7.88,
-          "ci_low": 3.6,
-          "ci_high": 16.36,
-          "n": 73,
-          "n_items": 100,
-          "coverage": 0.73,
-          "unparsed_rate": 0.27,
-          "chance": 15.6,
-          "task_version": "2.0",
-          "dataset_sha256": "8070ec68a5d9",
-          "provisional": true,
-          "at_or_below_chance": true
-        },
-        "translation_uz": {
-          "score": 30.07,
-          "ci_low": 28.81,
-          "ci_high": 31.19,
-          "n": 800,
-          "n_items": 800,
-          "coverage": 1.0,
-          "unparsed_rate": 0.0,
-          "chance": 0.0,
-          "task_version": "2.0",
-          "dataset_sha256": "fba5fb626edb",
-          "provisional": false,
-          "at_or_below_chance": false
-        },
-        "ifeval_uz": {
-          "score": 34.83,
-          "ci_low": 30.55,
-          "ci_high": 39.37,
-          "n": 535,
-          "n_items": 535,
-          "coverage": 1.0,
-          "unparsed_rate": 0.0,
-          "chance": 0.0,
-          "task_version": "2.0",
-          "dataset_sha256": "e3d301f09160",
-          "provisional": false,
-          "at_or_below_chance": false
-        },
-        "zarbulmasal": {
-          "score": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 1.15,
-          "n": 331,
-          "n_items": 331,
-          "coverage": 1.0,
-          "unparsed_rate": 0.0,
-          "chance": 0.0,
-          "task_version": "1.0",
-          "dataset_sha256": "dc5cdb83b8b0",
-          "provisional": false,
-          "at_or_below_chance": false
-        },
-        "zarbulmasal_mc": {
-          "score": 21.75,
-          "ci_low": 17.65,
-          "ci_high": 26.51,
-          "n": 331,
-          "n_items": 331,
-          "coverage": 1.0,
-          "unparsed_rate": 0.0,
-          "chance": 25.0,
-          "task_version": "1.0",
-          "dataset_sha256": "dc5cdb83b8b0",
-          "provisional": false,
-          "at_or_below_chance": true
-        }
-      },
-      "runId": "ife-qwen35-2b",
-      "runDate": "2026-08-22",
-      "harnessVersion": "2.0.0",
-      "harnessCommit": "unknown",
-      "temperature": 0.0,
-      "provenance": "organiser-run",
-      "rank": 14,
       "tiedWith": []
     },
     {
@@ -1721,7 +1932,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 12.94,
+      "composite": 11.4,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -1738,7 +1949,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 29.68,
+              "ci_low": 25.41,
+              "ci_high": 34.32,
+              "n": 401
+            },
+            "matematika": {
+              "score": 35.04,
+              "ci_low": 31.65,
+              "ci_high": 38.59,
+              "n": 722
+            },
+            "ona_tili": {
+              "score": 27.66,
+              "ci_low": 23.61,
+              "ci_high": 32.11,
+              "n": 423
+            },
+            "tarix": {
+              "score": 35.17,
+              "ci_low": 31.14,
+              "ci_high": 39.41,
+              "n": 509
+            }
+          }
         },
         "reasoning_uz": {
           "score": 11.61,
@@ -1817,10 +2054,151 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
+      "rank": 14,
+      "tiedWith": []
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "organization": "Alibaba",
+      "license": "apache-2.0",
+      "openWeights": true,
+      "weightsUrl": "https://huggingface.co/Qwen",
+      "quantization": "Q8_0",
+      "reasoning": {
+        "label": "no-think",
+        "byTask": {
+          "dtm": "off",
+          "reasoning_uz": "off",
+          "translation_uz": "off",
+          "ifeval_uz": "off",
+          "zarbulmasal": "off",
+          "zarbulmasal_mc": "off"
+        }
+      },
+      "composite": 11.0,
+      "complete": true,
+      "missing": [],
+      "withheld": {},
+      "scores": {
+        "dtm": {
+          "score": 25.8,
+          "ci_low": 23.96,
+          "ci_high": 27.73,
+          "n": 2062,
+          "n_items": 2062,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 25.0,
+          "task_version": "2.1",
+          "dataset_sha256": "6cca87ac3457",
+          "provisional": false,
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 27.54,
+              "ci_low": 23.41,
+              "ci_high": 32.1,
+              "n": 403
+            },
+            "matematika": {
+              "score": 25.03,
+              "ci_low": 22.02,
+              "ci_high": 28.31,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 26.24,
+              "ci_low": 22.28,
+              "ci_high": 30.63,
+              "n": 423
+            },
+            "tarix": {
+              "score": 25.15,
+              "ci_low": 21.57,
+              "ci_high": 29.09,
+              "n": 509
+            }
+          }
+        },
+        "reasoning_uz": {
+          "score": 7.88,
+          "ci_low": 3.6,
+          "ci_high": 16.36,
+          "n": 73,
+          "n_items": 100,
+          "coverage": 0.73,
+          "unparsed_rate": 0.27,
+          "chance": 15.6,
+          "task_version": "2.0",
+          "dataset_sha256": "8070ec68a5d9",
+          "provisional": true,
+          "at_or_below_chance": true
+        },
+        "translation_uz": {
+          "score": 30.07,
+          "ci_low": 28.81,
+          "ci_high": 31.19,
+          "n": 800,
+          "n_items": 800,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 0.0,
+          "task_version": "2.0",
+          "dataset_sha256": "fba5fb626edb",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "ifeval_uz": {
+          "score": 34.83,
+          "ci_low": 30.55,
+          "ci_high": 39.37,
+          "n": 535,
+          "n_items": 535,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 0.0,
+          "task_version": "2.0",
+          "dataset_sha256": "e3d301f09160",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "zarbulmasal": {
+          "score": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 1.15,
+          "n": 331,
+          "n_items": 331,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 0.0,
+          "task_version": "1.0",
+          "dataset_sha256": "dc5cdb83b8b0",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "zarbulmasal_mc": {
+          "score": 21.75,
+          "ci_low": 17.65,
+          "ci_high": 26.51,
+          "n": 331,
+          "n_items": 331,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 25.0,
+          "task_version": "1.0",
+          "dataset_sha256": "dc5cdb83b8b0",
+          "provisional": false,
+          "at_or_below_chance": true
+        }
+      },
+      "runId": "ife-qwen35-2b",
+      "runDate": "2026-08-22",
+      "harnessVersion": "2.0.0",
+      "harnessCommit": "unknown",
+      "temperature": 0.0,
+      "provenance": "organiser-run",
       "rank": 15,
-      "tiedWith": [
-        "Alloma 8B Instruct"
-      ]
+      "tiedWith": []
     },
     {
       "model": "Alloma 3B Instruct",
@@ -1840,7 +2218,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 11.13,
+      "composite": 10.04,
       "complete": false,
       "missing": [
         "reasoning_uz"
@@ -1865,7 +2243,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": true,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 24.37,
+              "ci_low": 18.9,
+              "ci_high": 30.81,
+              "n": 197
+            },
+            "matematika": {
+              "score": 29.13,
+              "ci_low": 24.8,
+              "ci_high": 33.89,
+              "n": 381
+            },
+            "ona_tili": {
+              "score": 25.76,
+              "ci_low": 21.7,
+              "ci_high": 30.28,
+              "n": 396
+            },
+            "tarix": {
+              "score": 31.55,
+              "ci_low": 27.57,
+              "ci_high": 35.81,
+              "n": 485
+            }
+          }
         },
         "translation_uz": {
           "score": 23.76,
@@ -1951,7 +2355,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 9.15,
+      "composite": 7.78,
       "complete": true,
       "missing": [],
       "withheld": {},
@@ -1968,7 +2372,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": false
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 34.02,
+              "ci_low": 29.18,
+              "ci_high": 39.23,
+              "n": 338
+            },
+            "matematika": {
+              "score": 24.92,
+              "ci_low": 21.68,
+              "ci_high": 28.47,
+              "n": 622
+            },
+            "ona_tili": {
+              "score": 22.22,
+              "ci_low": 18.44,
+              "ci_high": 26.52,
+              "n": 405
+            },
+            "tarix": {
+              "score": 24.44,
+              "ci_low": 20.83,
+              "ci_high": 28.44,
+              "n": 487
+            }
+          }
         },
         "reasoning_uz": {
           "score": 1.42,
@@ -2068,7 +2498,7 @@
           "zarbulmasal_mc": "off"
         }
       },
-      "composite": 7.62,
+      "composite": 6.52,
       "complete": false,
       "missing": [
         "reasoning_uz"
@@ -2093,7 +2523,33 @@
           "task_version": "2.1",
           "dataset_sha256": "6cca87ac3457",
           "provisional": false,
-          "at_or_below_chance": true
+          "at_or_below_chance": true,
+          "breakdown": {
+            "fizika": {
+              "score": 24.1,
+              "ci_low": 20.12,
+              "ci_high": 28.59,
+              "n": 390
+            },
+            "matematika": {
+              "score": 24.41,
+              "ci_low": 21.14,
+              "ci_high": 28.01,
+              "n": 598
+            },
+            "ona_tili": {
+              "score": 24.15,
+              "ci_low": 20.26,
+              "ci_high": 28.52,
+              "n": 410
+            },
+            "tarix": {
+              "score": 26.91,
+              "ci_low": 23.1,
+              "ci_high": 31.08,
+              "n": 472
+            }
+          }
         },
         "translation_uz": {
           "score": 14.73,

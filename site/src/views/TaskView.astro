@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import DotWhisker from '../components/DotWhisker.astro';
+import ChartCard from '../components/ChartCard.astro';
+import SubjectChart from '../components/SubjectChart.astro';
+import SubjectTable from '../components/SubjectTable.astro';
+import Icon from '../components/Icon.astro';
+import { t, path } from '../lib/i18n.js';
+import { fmt, fmtInt } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { bestOf, median } from '../lib/stats.js';
+import { R, DATAPORT } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en'; slug: string }
+const { lang, slug } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const board = loadBoard();
+const task = board.tasks.find((x) => x.slug === slug);
+const id = task.id;
+const scored = board.models.filter((m) => m.scores[id]);
+const best = bestOf(board.models, id);
+const bestModel = board.models.find((m) => m.scores[id] === best);
+const med = median(scored.map((m) => m.scores[id].score));
+const uzBest = scored.filter((m) => m.origin === 'uz').sort((a, b) => b.scores[id].score - a.scores[id].score)[0];
+const items = L('tasks.items', { n: fmtInt(task.items, lang), unit: L(`task.${id}.unit`) });
+const source = `eval.idrock.uz · ${board.generatedAt.slice(0, 10)}`;
+---
+<Base lang={lang} view="topshiriqlar" title={`${L(`task.${id}.name`)}: ${L(`task.${id}.full`)}`} description={L(`task.${id}.desc`)}>
+  <div class="wrap">
+    <nav class="bc" aria-label="breadcrumb">
+      <a href={P(R.home)}>{L('board.matn')}</a><span>/</span>
+      <a href={P(R.tasks)}>{L('nav.tasks')}</a><span>/</span>
+      <details class="bpill bc-pill">
+        <summary aria-label={L('task.switch')}>{L(`task.${id}.name`)}<Icon name="chevron" size={14} /></summary>
+        <div class="pop">
+          {board.tasks.map((x) => <a href={P(R.task(x.slug))} class:list={{ on: x.id === id }} aria-current={x.id === id ? 'page' : undefined}>{L(`task.${x.id}.name`)}</a>)}
+        </div>
+      </details>
+    </nav>
+
+    <header class="dh">
+      <div>
+        <h1>{L(`task.${id}.name`)} <small>{L(`task.${id}.full`)}</small></h1>
+        <div class="chips">
+          <span class="chip">{items}</span>
+        </div>
+      </div>
+      {id === 'dtm' && <div class="acts"><a class="btn" href={DATAPORT} rel="noopener">IEEE DataPort <Icon name="external" /></a></div>}
+    </header>
+
+    <div class="tiles t3">
+      <dl>
+        <div><dt>{L('tiles.best')}</dt><dd><b class:list={{ warn: best?.provisional }}>{fmt(best?.score, lang)}</b> <span>{bestModel?.name}</span></dd></div>
+        <div><dt>{L('tiles.median')}</dt><dd><b>{fmt(med, lang)}</b> <span>{L('tiles.models', { n: scored.length })}</span></dd></div>
+        <div><dt>{L('tiles.bestUz')}</dt><dd><b>{fmt(uzBest?.scores[id].score, lang)}</b> <span>{uzBest?.name ?? '—'}</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="split">
+      <section aria-labelledby="h-rank">
+        <h2 id="h-rank" class="h3">{L('task.ranking')}</h2>
+        <DotWhisker lang={lang} board={board} task={task} />
+      </section>
+      <aside class="panel">
+        <h2 class="h4">{L('task.about')}</h2>
+        <p>{L(`task.${id}.desc`)}</p>
+        <dl class="spec">
+          <dt>{L('spec.size')}</dt><dd>{items}</dd>
+          <dt>{L('spec.metric')}</dt><dd>{L(`task.${id}.metric`)}</dd>
+          {id === 'dtm' && <Fragment><dt>{L('spec.doi')}</dt><dd><a href={DATAPORT} rel="noopener">10.21227/e4h4-kp42</a></dd></Fragment>}
+        </dl>
+        <a class="lnk" href={P(R.method)}>{L('nav.method')} <Icon name="arrow" size={13} /></a>
+      </aside>
+    </div>
+
+    {id === 'dtm' && (
+      <section class="sec" aria-labelledby="h-subj">
+        <div class="sh"><h2 id="h-subj">{L('exp.subjects')}</h2></div>
+        <ChartCard lang={lang} id="chart-subjects" title={L('chart.subj.title')} sub={L('chart.subj.sub')} source={source} count={L('chart.models', { n: board.models.filter((m) => m.scores.dtm?.breakdown).length })}>
+          <SubjectChart slot="chart" lang={lang} board={board} />
+          <SubjectTable slot="table" lang={lang} board={board} />
+        </ChartCard>
+      </section>
+    )}
+  </div>
+  <script>
+    import '../scripts/charts.js';
+  </script>
+</Base>

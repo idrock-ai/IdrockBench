@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro';
+import { t, path } from '../lib/i18n.js';
+import { R, GITHUB, DATAPORT, CITATION, EMAIL } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+---
+<footer class="ft">
+  <div class="wrap ft-grid">
+    <div class="ft-about">
+      <a class="brand" href={P(R.home)}><Logo size={22} /><span>idrock eval</span></a>
+      <p>{L('footer.org')}<br />{L('footer.uni')}</p>
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </div>
+    <div>
+      <h2>{L('board.matn')}</h2>
+      <a href={P(R.home)}>{L('nav.reyting')}</a>
+      <a href={P(R.tasks)}>{L('nav.tasks')}</a>
+      <a href={P(R.models)}>{L('nav.models')}</a>
+      <a href={P(R.compare)}>{L('nav.compare')}</a>
+      <a href={P(R.charts)}>{L('nav.charts')}</a>
+    </div>
+    <div>
+      <h2>{L('footer.speech')}</h2>
+      <a href={P(R.stt)}>{L('board.stt')}</a>
+      <a href={P(R.tts)}>{L('board.tts')}</a>
+    </div>
+    <div>
+      <h2>{L('footer.project')}</h2>
+      <a href={P(R.method)}>{L('nav.method')}</a>
+      <a href={P(R.news)}>{L('nav.news')}</a>
+      <a href={GITHUB} rel="noopener">{L('nav.github')}</a>
+      <a href={DATAPORT} rel="noopener">{L('footer.dataset')}</a>
+      <a href={CITATION} rel="noopener">{L('footer.cite')}</a>
+      <a href={P(R.privacy)}>{L('footer.privacy')}</a>
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+  .ft { margin-top: 88px; background: var(--soft); border-top: 1px solid var(--rule); font-size: 14px; }
+  .ft-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 32px; padding-block: 40px 44px; }
+  .ft h2 { font: 600 13px var(--sans); color: var(--mut); margin: 0 0 10px; letter-spacing: 0; }
+  .ft-grid > div > a:not(.brand) { display: block; padding: 3px 0; color: var(--ink); text-decoration: none; }
+  .ft-grid > div > a:not(.brand):hover { text-decoration: underline; }
+  .ft-about { color: var(--mut); }
+  .ft-about p { margin: 10px 0 8px; }
+  .ft-about a[href^='mailto'] { color: var(--mut) !important; }
+  @media (max-width: 760px) {
+    .ft-grid { grid-template-columns: 1fr 1fr; }
+    .ft-about { grid-column: 1 / -1; }
+  }
+</style>

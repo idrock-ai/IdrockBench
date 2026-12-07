@@ -1,0 +1,280 @@
+{
+  "suite": "core",
+  "suiteDescription": "Fixture suite",
+  "generatedAt": "2026-09-02T07:51:27+00:00",
+  "tasks": [
+    {
+      "id": "dtm",
+      "chance": 25.0,
+      "version": "2.1",
+      "composited": true
+    },
+    {
+      "id": "reasoning_uz",
+      "chance": 15.6,
+      "version": "1.0",
+      "composited": true
+    },
+    {
+      "id": "zarbulmasal_mc",
+      "chance": 25.0,
+      "version": "1.0",
+      "composited": false
+    }
+  ],
+  "notes": {},
+  "models": [
+    {
+      "model": "Gemma 4 31B",
+      "organization": "Google",
+      "license": "apache-2.0",
+      "openWeights": true,
+      "weightsUrl": "",
+      "quantization": "Q4_K_M",
+      "reasoning": {
+        "label": "no-think",
+        "byTask": {
+          "dtm": "off",
+          "reasoning_uz": "off",
+          "zarbulmasal_mc": "off"
+        }
+      },
+      "composite": 52.0,
+      "complete": true,
+      "missing": [],
+      "withheld": {},
+      "scores": {
+        "dtm": {
+          "score": 57.0,
+          "ci_low": 54.8,
+          "ci_high": 59.1,
+          "n": 2062,
+          "n_items": 2062,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 25.0,
+          "task_version": "2.1",
+          "dataset_sha256": "aaaaaaaaaaaa",
+          "provisional": false,
+          "at_or_below_chance": false,
+          "breakdown": {
+            "tarix": {
+              "score": 63.6,
+              "ci_low": 59.3,
+              "ci_high": 67.7,
+              "n": 508
+            }
+          }
+        },
+        "reasoning_uz": {
+          "score": 60.0,
+          "ci_low": 50.0,
+          "ci_high": 70.0,
+          "n": 100,
+          "n_items": 100,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 15.6,
+          "task_version": "1.0",
+          "dataset_sha256": "aaaaaaaaaaaa",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "zarbulmasal_mc": {
+          "score": 70.0,
+          "ci_low": 65.0,
+          "ci_high": 75.0,
+          "n": 331,
+          "n_items": 331,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 25.0,
+          "task_version": "1.0",
+          "dataset_sha256": "aaaaaaaaaaaa",
+          "provisional": false,
+          "at_or_below_chance": false
+        }
+      },
+      "runId": "run-1",
+      "runDate": "2026-08-22",
+      "harnessVersion": "2.0.0",
+      "harnessCommit": "unknown",
+      "temperature": 0.0,
+      "provenance": "organiser-run",
+      "rank": 1,
+      "tiedWith": [
+        "Mystery Model 7B"
+      ]
+    },
+    {
+      "model": "Qwen3.6 27B",
+      "organization": "Alibaba",
+      "license": "apache-2.0",
+      "openWeights": true,
+      "weightsUrl": "",
+      "quantization": "Q4_K_M",
+      "reasoning": {
+        "label": "no-think",
+        "byTask": {
+          "dtm": "off",
+          "reasoning_uz": "off"
+        }
+      },
+      "composite": 48.0,
+      "complete": true,
+      "missing": [],
+      "withheld": {},
+      "scores": {
+        "dtm": {
+          "score": 50.3,
+          "ci_low": 48.2,
+          "ci_high": 52.5,
+          "n": 2062,
+          "n_items": 2062,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 25.0,
+          "task_version": "2.1",
+          "dataset_sha256": "aaaaaaaaaaaa",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "reasoning_uz": {
+          "score": 80.0,
+          "ci_low": 70.0,
+          "ci_high": 88.0,
+          "n": 70,
+          "n_items": 100,
+          "coverage": 0.7,
+          "unparsed_rate": 0.0,
+          "chance": 15.6,
+          "task_version": "1.0",
+          "dataset_sha256": "aaaaaaaaaaaa",
+          "provisional": true,
+          "at_or_below_chance": false
+        }
+      },
+      "runId": "run-2",
+      "runDate": "2026-08-22",
+      "harnessVersion": "2.0.0",
+      "harnessCommit": "unknown",
+      "temperature": 0.0,
+      "provenance": "organiser-run",
+      "rank": 2,
+      "tiedWith": [
+        "Qwen3.5 27B"
+      ]
+    },
+    {
+      "model": "Qwen3.5 27B",
+      "organization": "Alibaba",
+      "license": "apache-2.0",
+      "openWeights": true,
+      "weightsUrl": "",
+      "quantization": "Q4_K_M",
+      "reasoning": {
+        "label": "no-think",
+        "byTask": {
+          "dtm": "off",
+          "reasoning_uz": "off"
+        }
+      },
+      "composite": 47.0,
+      "complete": true,
+      "missing": [],
+      "withheld": {},
+      "scores": {
+        "dtm": {
+          "score": 55.0,
+          "ci_low": 52.0,
+          "ci_high": 58.0,
+          "n": 1600,
+          "n_items": 2062,
+          "coverage": 0.7759,
+          "unparsed_rate": 0.0,
+          "chance": 25.0,
+          "task_version": "2.1",
+          "dataset_sha256": "aaaaaaaaaaaa",
+          "provisional": true,
+          "at_or_below_chance": false
+        },
+        "reasoning_uz": {
+          "score": 12.0,
+          "ci_low": 6.0,
+          "ci_high": 20.0,
+          "n": 100,
+          "n_items": 100,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 15.6,
+          "task_version": "1.0",
+          "dataset_sha256": "aaaaaaaaaaaa",
+          "provisional": false,
+          "at_or_below_chance": true
+        }
+      },
+      "runId": "run-3",
+      "runDate": "2026-08-22",
+      "harnessVersion": "2.0.0",
+      "harnessCommit": "unknown",
+      "temperature": 0.0,
+      "provenance": "organiser-run",
+      "rank": 3,
+      "tiedWith": [
+        "Qwen3.6 27B"
+      ]
+    },
+    {
+      "model": "Mystery Model 7B",
+      "organization": "Nobody",
+      "license": "apache-2.0",
+      "openWeights": true,
+      "weightsUrl": "",
+      "quantization": "Q4_K_M",
+      "reasoning": {
+        "label": "no-think",
+        "byTask": {
+          "reasoning_uz": "off"
+        }
+      },
+      "composite": 20.0,
+      "complete": false,
+      "missing": [
+        "dtm"
+      ],
+      "withheld": {
+        "dtm": {
+          "coverage": 0.41,
+          "n": 845,
+          "n_items": 2062
+        }
+      },
+      "scores": {
+        "reasoning_uz": {
+          "score": 30.0,
+          "ci_low": 21.0,
+          "ci_high": 40.0,
+          "n": 100,
+          "n_items": 100,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 15.6,
+          "task_version": "1.0",
+          "dataset_sha256": "aaaaaaaaaaaa",
+          "provisional": false,
+          "at_or_below_chance": false
+        }
+      },
+      "runId": "run-4",
+      "runDate": "2026-08-22",
+      "harnessVersion": "2.0.0",
+      "harnessCommit": "unknown",
+      "temperature": 0.0,
+      "provenance": "organiser-run",
+      "rank": 4,
+      "tiedWith": [
+        "Gemma 4 31B"
+      ]
+    }
+  ]
+}

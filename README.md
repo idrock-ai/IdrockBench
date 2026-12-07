@@ -8,19 +8,6 @@ IdrockBench measures how well language models work in Uzbek. Its six tasks cover
 
 Built by the [IDROCK AI Excellence Center](https://idrock.uz) at [New Uzbekistan University](https://newuu.uz).
 
-## Tasks
-
-| Task | Skill | Source | Items 
-|---|---|---|---:
-| `dtm` | Subject knowledge | DTM 2019 exam preparation materials | 2,062
-| `reasoning_uz` | Logical reasoning | LiveBench, translated | 100 |
-| `translation_uz` | Translation, uz↔en and uz↔ru | FLORES-200 devtest | 800 |
-| `ifeval_uz` | Instruction following | IFEval, translated | 541 | 
-| `zarbulmasal` | Riddle recall | Uzbek folk riddles | 331 |
-| `zarbulmasal_mc` | Riddle recognition | Same riddles, four options | 331 
-
-
-
 ## Quick start
 
 ```bash

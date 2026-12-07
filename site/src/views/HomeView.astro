@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import BoardTable from '../components/BoardTable.astro';
+import ChartCard from '../components/ChartCard.astro';
+import ScatterChart from '../components/ScatterChart.astro';
+import ScatterTable from '../components/ScatterTable.astro';
+import SubjectChart from '../components/SubjectChart.astro';
+import SubjectTable from '../components/SubjectTable.astro';
+import Icon from '../components/Icon.astro';
+import { t, path } from '../lib/i18n.js';
+import { fmt, fmtInt, fmtDate } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { bestOf } from '../lib/stats.js';
+import { R } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const board = loadBoard();
+const source = `eval.idrock.uz · ${board.generatedAt.slice(0, 10)}`;
+const families = [...new Set(board.models.map((m) => m.family).filter(Boolean))].sort();
+const subjectModels = board.models.filter((m) => m.scores.dtm?.breakdown).length;
+const sizedModels = board.models.filter((m) => m.paramsB != null && m.composite != null).length;
+const leaderOf = (id) => {
+  const best = bestOf(board.models, id);
+  return best ? { model: board.models.find((m) => m.scores[id] === best), cell: best } : null;
+};
+const taskMeta = (x) => L('tasks.items', { n: fmtInt(x.items, lang), unit: L(`task.${x.id}.unit`) });
+---
+<Base lang={lang} view="reyting" title={L('home.title')}>
+  <div class="wrap">
+    <header class="phd">
+      <h1>{L('home.title')}</h1>
+    </header>
+  </div>
+
+  <div class="wrap tbar" data-filters>
+    <div class="tbar-in">
+      <label class="tin">
+        <Icon name="search" />
+        <input type="search" data-f-q placeholder={L('table.search')} aria-label={L('table.search')} autocomplete="off" />
+      </label>
+      <div class="seg2" role="group" aria-label={L('table.sizeLabel')}>
+        <button type="button" data-f-size="" aria-pressed="true">{L('table.sizeAll')}</button>
+        <button type="button" data-f-size="small" aria-pressed="false">{L('table.sizeSmall')}</button>
+        <button type="button" data-f-size="large" aria-pressed="false">{L('table.sizeLarge')}</button>
+      </div>
+      <label class="sel">
+        <span class="visually-hidden">{L('table.family')}</span>
+        <select data-f-family>
+          <option value="">{L('table.familyAll')}</option>
+          {families.map((f) => <option value={f}>{f}</option>)}
+        </select>
+      </label>
+      <label class="tog"><input type="checkbox" data-f-uz /><i aria-hidden="true"></i>{L('table.uzOnly')}</label>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <BoardTable lang={lang} board={board} />
+
+    <section class="sec" aria-labelledby="h-charts">
+      <div class="sh"><h2 id="h-charts">{L('home.charts')}</h2><a href={P(R.charts)}>{L('home.allCharts')} <Icon name="arrow" size={14} /></a></div>
+      <div class="ccs">
+        <ChartCard lang={lang} id="chart-size" title={L('chart.size.title')} sub={L('chart.size.sub')} source={source} count={L('chart.models', { n: sizedModels })}>
+          <ScatterChart slot="chart" lang={lang} board={board} />
+          <ScatterTable slot="table" lang={lang} board={board} />
+        </ChartCard>
+        <ChartCard lang={lang} id="chart-subjects" title={L('chart.subj.title')} sub={L('chart.subj.sub')} source={source} count={L('chart.models', { n: subjectModels })}>
+          <SubjectChart slot="chart" lang={lang} board={board} />
+          <SubjectTable slot="table" lang={lang} board={board} />
+        </ChartCard>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-tasks">
+      <div class="sh"><h2 id="h-tasks">{L('home.tasks')}</h2><a href={P(R.method)}>{L('nav.method')} <Icon name="arrow" size={14} /></a></div>
+      <ul class="tks">
+        {board.tasks.map((x) => {
+          const lead = leaderOf(x.id);
+          return (
+            <li class="tk">
+              <div class="tk-h">
+                <a href={P(R.task(x.slug))}><strong>{L(`task.${x.id}.name`)}</strong></a>
+              </div>
+              <div class="f">{taskMeta(x)}</div>
+              {lead && (
+                <div class="ld"><span>{L('tasks.leader')}: {lead.model.name}</span><b class:list={{ warn: lead.cell.provisional }}>{fmt(lead.cell.score, lang)}</b></div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  </div>
+  <script>
+    import '../scripts/legacy.js';
+    import '../scripts/board.js';
+    import '../scripts/charts.js';
+  </script>
+</Base>

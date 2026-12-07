@@ -1,0 +1,264 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { t, path, swapLang, LANGS } from '../lib/i18n.js';
+import { fmt, fmtInt } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { R, GITHUB } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en'; board: 'matn' | 'stt' | 'tts'; view?: string }
+const { lang, board: boardId, view } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const data = loadBoard();
+
+const BOARDS = [
+  { id: 'matn', label: L('board.matn'), href: P(R.home) },
+  { id: 'stt', label: L('board.stt'), href: P(R.stt), soon: true },
+  { id: 'tts', label: L('board.tts'), href: P(R.tts), soon: true },
+];
+const current = BOARDS.find((b) => b.id === boardId) ?? BOARDS[0];
+
+const TABS = {
+  matn: [
+    { id: 'reyting', label: L('nav.reyting'), href: P(R.home) },
+    { id: 'topshiriqlar', label: L('nav.tasks'), href: P(R.tasks), panel: true },
+    { id: 'modellar', label: L('nav.models'), href: P(R.models) },
+    { id: 'solishtirish', label: L('nav.compare'), href: P(R.compare) },
+    { id: 'grafiklar', label: L('nav.charts'), href: P(R.charts) },
+  ],
+  stt: [{ id: 'reyting', label: L('nav.reyting'), href: P(R.stt) }],
+  tts: [{ id: 'reyting', label: L('nav.reyting'), href: P(R.tts) }],
+}[current.id];
+
+const pathname = Astro.url.pathname;
+const langLinks = LANGS.map((l) => ({ l, href: swapLang(pathname, l), on: l === lang }));
+
+const taskMeta = (task) => L('tasks.items', { n: fmtInt(task.items, lang), unit: L(`task.${task.id}.unit`) });
+
+const search = [
+  ...data.models.map((m) => ({
+    k: 'm', name: m.name, sub: m.org, href: P(R.model(m.slug)),
+  })),
+  ...data.tasks.map((x) => ({
+    k: 't', name: L(`task.${x.id}.name`), sub: L(`task.${x.id}.full`), href: P(R.task(x.slug)),
+  })),
+  { k: 'p', name: L('nav.method'), sub: '', href: P(R.method) },
+  { k: 'p', name: L('nav.news'), sub: '', href: P(R.news) },
+  { k: 'p', name: L('nav.charts'), sub: '', href: P(R.charts) },
+];
+---
+<header class="r1">
+  <div class="wrap r1-in">
+    <a class="brand" href={P(R.home)}><Logo size={24} /><span>idrock eval</span></a>
+    <nav class="boards" aria-label={L('board.label')}>
+      {BOARDS.map((b) => (
+        <a class:list={['seg', { on: b.id === current.id }]} href={b.href} aria-current={b.id === current.id ? 'page' : undefined}>
+          {b.label}{b.soon && b.id !== current.id && <em class="soon">{L('board.soon')}</em>}
+        </a>
+      ))}
+    </nav>
+    <details class="bpill r1-pill">
+      <summary>{current.label}<Icon name="chevron" size={14} /></summary>
+      <div class="pop">
+        {BOARDS.map((b) => (
+          <a href={b.href} class:list={{ on: b.id === current.id }}>{b.label}{b.soon && <em class="soon">{L('board.soon')}</em>}</a>
+        ))}
+      </div>
+    </details>
+    <span class="sp"></span>
+    <button class="srch" type="button" data-search-open aria-label={L('nav.searchLabel')}>
+      <Icon name="search" /><span class="srch-l">{L('nav.search')}</span><kbd>/</kbd>
+    </button>
+    <button class="ibtn theme-btn" type="button" data-theme-toggle aria-label={L('nav.themeToggle')} title={L('nav.themeToggle')}>
+      <Icon name="moon" class="to-dark" /><Icon name="sun" class="to-light" />
+    </button>
+    <div class="langs" role="group" aria-label={L('nav.lang')}>
+      {langLinks.map(({ l, href, on }) => (
+        <a href={href} hreflang={l} lang={l} class:list={{ on }} aria-current={on ? 'true' : undefined}>{l.toUpperCase()}</a>
+      ))}
+    </div>
+    <button class="ibtn menu-btn" type="button" data-menu-open aria-label={L('nav.menu')}><Icon name="menu" size={18} /></button>
+  </div>
+</header>
+
+<nav class="r2" aria-label={current.label} data-r2>
+  <div class="wrap r2-in">
+    <a class="mark" href={P(R.home)} aria-label="idrock eval" tabindex="-1"><Logo size={22} /></a>
+    <details class="bpill r2-pill">
+      <summary>{current.label}<Icon name="chevron" size={14} /></summary>
+      <div class="pop">
+        {BOARDS.map((b) => (
+          <a href={b.href} class:list={{ on: b.id === current.id }}>{b.label}{b.soon && <em class="soon">{L('board.soon')}</em>}</a>
+        ))}
+      </div>
+    </details>
+    <div class="tabs">
+      {TABS.map((tab) => (
+        <a class:list={['tab', { on: tab.id === view }]} href={tab.href}
+          aria-current={tab.id === view ? 'page' : undefined}
+          data-panel-toggle={tab.panel ? 'tasks' : undefined}
+          aria-expanded={tab.panel ? 'false' : undefined}
+          aria-controls={tab.panel ? 'tasks-panel' : undefined}>
+          {tab.label}{tab.panel && <Icon name="chevron" size={14} />}
+        </a>
+      ))}
+    </div>
+    <nav class="links" aria-label={L('nav.site')}>
+      <a href={P(R.method)} aria-current={view === 'metodologiya' ? 'page' : undefined}>{L('nav.method')}</a>
+      <a href={P(R.news)} aria-current={view === 'yangiliklar' ? 'page' : undefined}>{L('nav.news')}</a>
+      <a href={GITHUB} rel="noopener">{L('nav.github')}</a>
+    </nav>
+  </div>
+  {current.id === 'matn' && (
+    <div class="mega" id="tasks-panel" hidden>
+      <div class="wrap"><div class="mega-in">
+        <ul class="mega-list">
+          {data.tasks.map((x) => (
+            <li><a href={P(R.task(x.slug))}><strong>{L(`task.${x.id}.name`)}</strong><small>{taskMeta(x)}</small></a></li>
+          ))}
+        </ul>
+        <div class="mega-side">
+          <a href={P(R.tasks)}>{L('nav.allTasks')} <Icon name="arrow" size={14} /></a>
+        </div>
+      </div></div>
+    </div>
+  )}
+</nav>
+
+<dialog class="sheet search-dlg" data-search aria-label={L('nav.searchLabel')}>
+  <div class="search-box">
+    <Icon name="search" />
+    <input type="search" placeholder={L('nav.search')} aria-label={L('nav.searchLabel')} autocomplete="off" spellcheck="false" data-search-input />
+    <button class="ibtn" type="button" data-close aria-label={L('nav.close')}><Icon name="close" /></button>
+  </div>
+  <ul class="search-res" role="listbox" data-search-list></ul>
+  <p class="small search-empty" data-search-empty hidden>{L('nav.searchEmpty')}</p>
+  <script type="application/json" data-search-index set:html={JSON.stringify(search).replace(/</g, '\\u003c')} />
+</dialog>
+
+<dialog class="sheet menu-dlg" data-menu aria-label={L('nav.menu')}>
+  <div class="menu-top">
+    <a class="brand" href={P(R.home)}><Logo size={22} /><span>idrock eval</span></a>
+    <button class="ibtn" type="button" data-close aria-label={L('nav.close')}><Icon name="close" size={18} /></button>
+  </div>
+  <h5>{L('board.label')}</h5>
+  {BOARDS.map((b) => (
+    <a class:list={['it', { on: b.id === current.id }]} href={b.href}>{b.label}{b.soon && <em class="soon">{L('board.soon')}</em>}</a>
+  ))}
+  <h5>{L('nav.site')}</h5>
+  <a class="it" href={P(R.method)}>{L('nav.method')}</a>
+  <a class="it" href={P(R.news)}>{L('nav.news')}</a>
+  <a class="it" href={GITHUB} rel="noopener">{L('nav.github')}</a>
+  <h5>{L('nav.lang')}</h5>
+  <div class="pseg">
+    {langLinks.map(({ l, href, on }) => <a href={href} hreflang={l} lang={l} class:list={{ on }}>{l === 'uz' ? 'Özbekça' : 'English'}</a>)}
+  </div>
+  <h5>{L('nav.theme')}</h5>
+  <div class="pseg">
+    <button type="button" data-theme-set="light">{L('nav.themeLight')}</button>
+    <button type="button" data-theme-set="dark">{L('nav.themeDark')}</button>
+  </div>
+</dialog>
+
+<style is:global>
+  .r1 { border-bottom: 1px solid var(--rule); background: var(--bg); }
+  .r1-in { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: 16px; letter-spacing: -0.015em; white-space: nowrap; }
+  .brand .logo { flex: none; }
+  .boards { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--soft); margin-left: 14px; }
+  .boards .seg { padding: 5px 12px; border-radius: 8px; color: var(--mut); text-decoration: none; white-space: nowrap; font-size: 14px; font-weight: 500; display: flex; align-items: center; }
+  .boards .seg:hover { color: var(--ink); }
+  .boards .seg.on { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--rule), var(--shadow); }
+  .soon { font-style: normal; font-size: 10.5px; font-weight: 500; margin-left: 7px; color: var(--mut); background: color-mix(in srgb, var(--rule) 70%, transparent); border-radius: 5px; padding: 0 5px; line-height: 16px; }
+  .sp { flex: 1; }
+  .srch { display: flex; align-items: center; gap: 8px; width: 240px; height: 36px; padding: 0 8px 0 11px; border: 1px solid var(--rule-2); border-radius: var(--r-sm); color: var(--mut); background: var(--card); font: 14px var(--sans); cursor: pointer; box-shadow: var(--shadow); }
+  .srch:hover { border-color: var(--mut); }
+  .srch kbd { margin-left: auto; font: 500 11.5px var(--sans); background: var(--soft); border-radius: 5px; padding: 1px 7px; }
+  .links { display: flex; gap: 22px; margin-left: auto; }
+  .links a { display: flex; align-items: center; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .links a:hover { color: var(--ink); }
+  .links a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+  .ibtn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--rule-2); border-radius: var(--r-sm); background: var(--card); color: var(--ink); cursor: pointer; padding: 0; box-shadow: var(--shadow); }
+  .ibtn:hover { background: var(--soft); }
+  .theme-btn .to-light { display: none; }
+  html[data-theme='dark'] .theme-btn .to-light { display: block; }
+  html[data-theme='dark'] .theme-btn .to-dark { display: none; }
+  .langs { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--soft); height: 36px; }
+  .langs a { display: grid; place-items: center; padding: 0 9px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--mut); text-decoration: none; }
+  .langs a:hover { color: var(--ink); }
+  .langs a.on { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--rule), var(--shadow); }
+  .menu-btn, .r1-pill { display: none; }
+
+  .bpill { position: relative; }
+  .bpill summary { list-style: none; display: flex; align-items: center; gap: 4px; border: 1px solid var(--rule-2); border-radius: 99px; padding: 4px 10px 4px 13px; font-weight: 500; font-size: 14px; white-space: nowrap; cursor: pointer; color: var(--ink); background: var(--card); }
+  .bpill summary::-webkit-details-marker { display: none; }
+  .bpill .pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; min-width: 230px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 6px; box-shadow: var(--shadow-lg); }
+  .bpill .pop a { display: flex; align-items: center; padding: 8px 10px; border-radius: var(--r-sm); color: var(--ink); text-decoration: none; font-size: 14px; }
+  .bpill .pop a:hover { background: var(--soft); }
+  .bpill .pop a.on { font-weight: 600; }
+
+  .r2 { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--rule); }
+  .r2-in { display: flex; align-items: stretch; height: 46px; gap: 16px; }
+  .r2 .mark, .r2 .r2-pill { display: none; align-self: center; }
+  .r2.stuck .mark, .r2.stuck .r2-pill { display: flex; }
+  .r2.stuck { box-shadow: 0 6px 14px -10px rgb(0 0 0 / 0.35); }
+  .tabs { display: flex; gap: 26px; flex: none; }
+  .tabs > *, .r2-in > *, .r1-in > * { flex: none; }
+  .r1-in > .sp { flex: 1; }
+  .tab { display: flex; align-items: center; gap: 3px; color: var(--mut); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; font-size: 14.5px; font-weight: 500; margin-bottom: -1px; }
+  a.tab:hover { color: var(--ink); }
+  .tab.on { color: var(--ink); border-bottom-color: var(--ink); }
+  .tab[aria-expanded='true'] { color: var(--ink); }
+  .tab[aria-expanded='true'] .ic { transform: rotate(180deg); }
+
+  .mega { position: absolute; left: 0; right: 0; top: calc(100% + 6px); }
+  .mega-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; padding: 10px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
+  .mega-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  .mega-list a { display: block; padding: 10px 12px; border-radius: var(--r-sm); color: var(--ink); text-decoration: none; }
+  .mega-list a:hover { background: var(--soft); }
+  .mega-list strong { display: block; font-weight: 600; font-size: 14.5px; }
+  .mega-list small { display: block; color: var(--mut); font-size: 13px; margin-top: 1px; }
+  .mega-side { padding: 10px 12px; }
+  .mega-side a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .mega-side a:hover { text-decoration: underline; }
+
+  .sheet { border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--card); color: var(--ink); padding: 0; box-shadow: var(--shadow-lg); }
+  .sheet::backdrop { background: rgb(10 14 20 / 0.35); }
+  .search-dlg { width: min(560px, calc(100vw - 32px)); margin-top: 12vh; }
+  .search-box { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-bottom: 1px solid var(--rule); color: var(--mut); }
+  .search-box input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font: 16px var(--sans); height: 32px; }
+  .search-res { list-style: none; margin: 0; padding: 6px; max-height: min(60vh, 420px); overflow: auto; }
+  .search-res a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: var(--r-sm); color: var(--ink); text-decoration: none; }
+  .search-res a small { color: var(--mut); }
+  .search-res a[aria-selected='true'], .search-res a:hover { background: var(--soft); }
+  .search-empty { padding: 12px 16px; margin: 0; }
+
+  .menu-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0 20px 24px; overflow: auto; }
+  .menu-top { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .menu-dlg h5 { margin: 18px 0 4px; font: 600 12px var(--sans); color: var(--mut); text-transform: uppercase; letter-spacing: 0.04em; }
+  .menu-dlg .it { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-size: 15px; }
+  .menu-dlg .it.on { font-weight: 600; }
+  .pseg { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--soft); margin-top: 6px; }
+  .pseg > * { flex: 1; text-align: center; padding: 9px 0; border: 0; border-radius: 9px; background: transparent; color: var(--mut); font: 500 14px var(--sans); text-decoration: none; cursor: pointer; }
+  .pseg .on, .pseg [aria-pressed='true'] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--rule), var(--shadow); }
+
+  @media (max-width: 1220px) {
+    .srch { width: 34px; padding: 0; justify-content: center; }
+    .srch .srch-l, .srch kbd { display: none; }
+  }
+  @media (max-width: 960px) {
+    .boards, .links, .theme-btn, .langs { display: none; }
+    .menu-btn { display: inline-grid; }
+    .r1-pill { display: block; }
+    .r1-in { height: 52px; gap: 10px; }
+    .r1 .brand span { display: none; }
+    .r2-in { overflow-x: auto; scrollbar-width: none; gap: 20px; }
+    .r2-in::-webkit-scrollbar { display: none; }
+    .r2.stuck .mark, .r2.stuck .r2-pill { display: none; }
+    .tabs { gap: 20px; }
+    .mega-in { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .mega-list { grid-template-columns: minmax(0, 1fr); }
+    .mega-side { border-top: 1px solid var(--rule); }
+  }
+</style>

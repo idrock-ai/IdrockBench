@@ -6,6 +6,8 @@ organization: NVIDIA
 license: nvidia-open-model
 weights_url: https://huggingface.co/nvidia
 params_b: 30
+family: Nemotron 3.5
+origin: us
 quantization: ""
 
 reasoning: "off"

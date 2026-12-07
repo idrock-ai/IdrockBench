@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Inline from '../components/Inline.astro';
+import { t, path } from '../lib/i18n.js';
+import { fmt } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { R } from '../lib/routes.js';
+import { METHOD, FORMULA, POLICY, RUNS } from '../data/method.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const M = METHOD[lang];
+const board = loadBoard();
+const pct = (v: number) => `${fmt(v, lang).replace(/[,.]0$/, '')}%`;
+const links = [
+  { href: RUNS, label: M.links.runs },
+  { href: POLICY, label: M.links.policy },
+];
+---
+<Base lang={lang} view="metodologiya" title={L('nav.method')}>
+  <div class="wrap">
+    <header class="phd">
+      <h1>{L('nav.method')}</h1>
+    </header>
+
+    <div class="art">
+      <nav class="toc" aria-label={M.toc}>
+        <p class="h4">{M.toc}</p>
+        <ol>
+          {M.sections.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}
+        </ol>
+      </nav>
+
+      <article class="prose">
+        {M.sections.map((s) => (
+          <section id={s.id} aria-labelledby={`h-${s.id}`}>
+            <h2 id={`h-${s.id}`}>{s.h}</h2>
+            {s.p?.map((x) => <p><Inline text={x} /></p>)}
+            {s.formula && <pre class="formula"><code>{FORMULA}</code></pre>}
+            {s.after?.map((x) => <p><Inline text={x} /></p>)}
+            {s.chanceTable && (
+              <div class="tw">
+                <table class="mt chance">
+                  <thead><tr>
+                    <th>{L('model.col.task')}</th><th>{L('spec.metric')}</th><th class="n">{L('spec.chance')}</th>
+                  </tr></thead>
+                  <tbody>
+                    {board.tasks.map((x) => (
+                      <tr>
+                        <td><a href={P(R.task(x.slug))}><strong>{L(`task.${x.id}.name`)}</strong></a></td>
+                        <td>{L(`task.${x.id}.metric`)}</td>
+                        <td class="n">{pct(x.chance)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {s.links && (
+              <ul class="dl-links">
+                {links.map((x) => (
+                  <li><a href={x.href} rel="noopener"><Icon name="external" />{x.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </article>
+    </div>
+  </div>
+  <script>
+    const toc = document.querySelector('.toc');
+    if (toc) {
+      // The current section is the last one whose top has passed just under the sticky bar.
+      const links = [...toc.querySelectorAll('a')];
+      const sections = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+      let queued = false;
+      const mark = () => {
+        queued = false;
+        const bar = Math.min(200, innerHeight * 0.3);
+        let at = 0;
+        sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= bar) at = i; });
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) at = sections.length - 1;
+        links.forEach((a, i) => (i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      };
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+      mark();
+    }
+  </script>
+</Base>

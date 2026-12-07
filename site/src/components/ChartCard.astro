@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { t } from '../lib/i18n.js';
+
+interface Props { lang: 'uz' | 'en'; id: string; title: string; sub?: string; source: string; count: string }
+const { lang, id, title, sub, source, count } = Astro.props;
+const L = (k: string) => t(lang, k);
+---
+<figure class="cc" id={id} data-chart-card data-source={source} data-count={count}>
+  <figcaption class="cch">
+    <div>
+      <h3>{title}</h3>
+      {sub && <p>{sub}</p>}
+    </div>
+    <div class="tools">
+      <button type="button" class="ibtn sm" data-chart-png title={L('chart.png')} aria-label={L('chart.png')}><Icon name="download" /></button>
+      <button type="button" class="ibtn sm" data-chart-table aria-pressed="false" title={L('chart.table')} aria-label={L('chart.table')}><Icon name="table" /></button>
+    </div>
+  </figcaption>
+  <div class="ccb">
+    <div class="cc-chart"><slot name="chart" /></div>
+    <div class="chart-table" hidden><slot name="table" /></div>
+  </div>
+</figure>

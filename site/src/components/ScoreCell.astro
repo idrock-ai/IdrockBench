@@ -1,0 +1,22 @@
+---
+import { fmt } from '../lib/format.js';
+import { isTop } from '../lib/stats.js';
+
+interface Props {
+  lang: 'uz' | 'en';
+  task: { id: string };
+  cell?: Record<string, any>;
+  best?: Record<string, any> | null;
+  shade?: boolean;
+}
+const { lang, task, cell, best, shade = true } = Astro.props;
+const top = shade && cell ? isTop(cell, best) : false;
+const cls = ['cell', cell?.provisional ? 'p' : '', cell?.at_or_below_chance ? 'c' : ''].filter(Boolean).join(' ');
+---
+{cell ? (
+  <td class:list={['n', { top }]} data-task={task.id} data-v={cell.score}>
+    <span class={cls}><span class="v">{fmt(cell.score, lang)}</span></span>
+  </td>
+) : (
+  <td class="n" data-task={task.id} data-v="-1"><span class="wh">—</span></td>
+)}

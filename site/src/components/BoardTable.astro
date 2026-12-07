@@ -1,0 +1,164 @@
+---
+import ScoreCell from './ScoreCell.astro';
+import Icon from './Icon.astro';
+import { t, path } from '../lib/i18n.js';
+import { fmt, fmtQuant } from '../lib/format.js';
+import { bestOf, taskRank } from '../lib/stats.js';
+import { R } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en'; board: any }
+const { lang, board } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+
+const ordered = board.tasks;
+const best = Object.fromEntries(ordered.map((x) => [x.id, bestOf(board.models, x.id)]));
+const nIndex = ordered.length;
+const maxComposite = Math.ceil(Math.max(...board.models.map((m) => m.composite ?? 0)) / 10) * 10 || 100;
+const SUBJECTS = ['matematika', 'tarix', 'ona_tili', 'fizika'];
+const pct = (v: number) => `${Math.max(0, Math.min(100, v)).toFixed(1)}%`;
+
+const name = (id: string) => L(`task.${id}.name`);
+const quantBadge = (m) => (m.quant && m.quant !== 'Q4_K_M' ? fmtQuant(m.quant) : '');
+const usedTasks = (m) => ordered.filter((x) => m.scores[x.id]).length;
+const partial = (m) => m.composite != null && usedTasks(m) < nIndex;
+const partialLabel = (m) => (partial(m) ? L('table.partial', { used: usedTasks(m), total: nIndex }) : '');
+const metrics = [{ id: 'overall', label: L('table.overall') }, ...ordered.map((x) => ({ id: x.id, label: name(x.id) }))];
+const valueOf = (m, id) => (id === 'overall' ? m.composite : m.scores[id]?.score);
+const shownOf = (m, id) => fmt(valueOf(m, id), lang, id === 'overall' ? 2 : 1);
+const flagOf = (m, id) => {
+  const c = id === 'overall' ? null : m.scores[id];
+  return c?.provisional ? 'p' : c?.at_or_below_chance ? 'c' : '';
+};
+const phoneAttrs = (m) => Object.fromEntries(metrics.flatMap((x) => [
+  [`data-v-${x.id}`, valueOf(m, x.id) ?? -1],
+  [`data-f-${x.id}`, shownOf(m, x.id)],
+  [`data-k-${x.id}`, flagOf(m, x.id)],
+]));
+---
+<div class="board" data-board data-lang={lang}>
+  <div class="lbw">
+  <table class="lb">
+    <caption class="visually-hidden">{L('table.caption')}</caption>
+    <thead>
+      <tr>
+        <th class="cb"><span class="visually-hidden">{L('table.select')}</span></th>
+        <th class="rk" scope="col">#</th>
+        <th class="md" scope="col">{L('table.model')}</th>
+        <th class="n ov" scope="col" aria-sort="descending"><button type="button" class="sort" data-sort="overall">{L('table.overall')}</button></th>
+        {ordered.map((x) => (
+          <th class="n" scope="col"><button type="button" class="sort" data-sort={x.id} title={L(`task.${x.id}.full`)}>{name(x.id)}</button></th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {board.models.map((m) => (
+        <Fragment>
+          <tr data-slug={m.slug} data-name={m.name} data-org={m.org} data-params={m.paramsB ?? ''} data-family={m.family ?? ''} data-origin={m.origin ?? ''} data-rank={m.rank ?? ''}>
+            <td class="cb"><input type="checkbox" data-pick={m.slug} aria-label={`${L('table.select')}: ${m.name}`} /></td>
+            <td class="rk">{m.rankLabel}</td>
+            <td class="md">
+              <div class="md-in">
+                <span class="md-t">
+                  <a href={P(R.model(m.slug))}><strong>{m.name}</strong></a>
+                  {quantBadge(m) && <span class="badge">{quantBadge(m)}</span>}
+                  {m.origin === 'uz' && <span class="badge uz">UZ</span>}
+                </span>
+                <button type="button" class="xp" aria-expanded="false" aria-controls={`exp-${m.slug}`} aria-label={`${L('table.expand')}: ${m.name}`}><Icon name="chevron" size={14} /></button>
+              </div>
+            </td>
+            <td class="n ov" data-task="overall" data-v={m.composite ?? -1}>
+              <span class="cbar">
+                <span class="trk" aria-hidden="true"><i style={`width:${(((m.composite ?? 0) / maxComposite) * 100).toFixed(1)}%`}></i></span>
+                <span class="v">{fmt(m.composite, lang, 2)}</span>
+                {partial(m) && <small class="pt" title={L('table.partialTitle', { used: usedTasks(m), total: nIndex })}>{partialLabel(m)}</small>}
+              </span>
+            </td>
+            {ordered.map((x) => (
+              <ScoreCell lang={lang} task={x} cell={m.scores[x.id]} best={best[x.id]} />
+            ))}
+          </tr>
+          <tr class="exp" id={`exp-${m.slug}`} data-exp={m.slug} hidden>
+            <td></td>
+            <td colspan={3 + ordered.length}>
+              <div class="expg">
+                <div>
+                  <h3>{L('exp.subjects')}</h3>
+                  {m.scores.dtm?.breakdown ? SUBJECTS.filter((s) => m.scores.dtm.breakdown[s]).map((s) => (
+                    <div class="mini"><span>{L(`subject.${s}`)}</span><i style={`width:${pct(m.scores.dtm.breakdown[s].score)}`}></i><span>{fmt(m.scores.dtm.breakdown[s].score, lang)}</span></div>
+                  )) : <p class="small">—</p>}
+                </div>
+                <div>
+                  <h3>{L('exp.riddles')}</h3>
+                  {[['zarbulmasal_mc', 'exp.choice'], ['zarbulmasal', 'exp.recall']].map(([id, key]) => (
+                    <div class="mini"><span>{L(key)}</span><i style={`width:${pct(m.scores[id]?.score ?? 0)}`}></i><span>{fmt(m.scores[id]?.score, lang)}</span></div>
+                  ))}
+                </div>
+              </div>
+            </td>
+          </tr>
+        </Fragment>
+      ))}
+    </tbody>
+  </table>
+  </div>
+
+  <div class="pchips" role="group" aria-label={L('table.metric')}>
+    {metrics.map((x, i) => <button type="button" class:list={['chip', { on: i === 0 }]} data-metric={x.id} aria-pressed={i === 0 ? 'true' : 'false'}>{x.label}</button>)}
+  </div>
+  <ol class="plist">
+    {board.models.map((m) => (
+      <li data-slug={m.slug} data-name={m.name} data-org={m.org} data-params={m.paramsB ?? ''} data-family={m.family ?? ''} data-origin={m.origin ?? ''} data-rank={m.rank ?? ''}
+        data-x-overall={partialLabel(m)} {...phoneAttrs(m)}>
+        <button type="button" class="prow" data-sheet={m.slug}>
+          <span class="r">{m.rankLabel}</span>
+          <span class="pn">
+            <span>{m.name}{quantBadge(m) && <span class="badge">{quantBadge(m)}</span>}{m.origin === 'uz' && <span class="badge uz">UZ</span>}</span>
+            <small>{m.org}</small>
+            <i style={`width:${(((m.composite ?? 0) / maxComposite) * 100).toFixed(1)}%`}></i>
+          </span>
+          <b class="pv">{fmt(m.composite, lang, 2)}{partial(m) && <small>{partialLabel(m)}</small>}</b>
+        </button>
+      </li>
+    ))}
+  </ol>
+  <p class="empty" data-empty hidden>{L('table.empty')}</p>
+
+  {board.models.map((m) => (
+    <template data-sheet-for={m.slug}>
+      <h3>{m.name}</h3>
+      <p class="sub">{[m.org, m.paramsB != null ? L('chart.tip.params', { v: fmt(m.paramsB, lang, m.paramsB % 1 ? 1 : 0) }) : '', fmtQuant(m.quant)].filter(Boolean).join(' · ')}</p>
+      <div class="srow tot"><span>{L('table.overall')}</span><span></span><b>{fmt(m.composite, lang, 2)}{partial(m) && <small>{partialLabel(m)}</small>}</b><span>{m.rankLabel} / {board.models.length}</span></div>
+      {ordered.map((x) => {
+        const c = m.scores[x.id];
+        const rk = taskRank(board.models, m, x.id);
+        return (
+          <div class="srow">
+            <span>{name(x.id)}</span>
+            {c ? (
+              <span class:list={['cell', { p: c.provisional, c: c.at_or_below_chance }]}><span class="st"><i style={`left:${pct(c.ci_low)};width:${pct(Math.max(c.ci_high - c.ci_low, 1))}`}></i>{x.chance > 0 && <u style={`left:${pct(x.chance)}`}></u>}<b style={`left:${pct(c.score)}`}></b></span></span>
+            ) : <span class="wh">—</span>}
+            <b class:list={{ warn: c?.provisional, muted: c?.at_or_below_chance }}>{c ? fmt(c.score, lang) : ''}</b>
+            <span>{rk ? `${rk[0]} / ${rk[1]}` : ''}</span>
+          </div>
+        );
+      })}
+      <div class="sbtn">
+        <button type="button" class="btn" data-pick-toggle={m.slug}>{L('table.compareGo')}</button>
+        <a class="btn primary" href={P(R.model(m.slug))}>{L('table.modelPage')}</a>
+      </div>
+    </template>
+  ))}
+  <dialog class="psheet" data-psheet aria-label={L('table.expand')}><div class="hdl"></div><div data-psheet-body></div></dialog>
+
+  <div class="tray" data-tray hidden>
+    <div class="tray-in">
+      <strong data-tray-count data-tpl={L('table.selected', { n: '#', count: 2 })} data-tpl-one={L('table.selected', { n: '#', count: 1 })}></strong>
+      <span class="tray-names" data-tray-names></span>
+      <span class="tray-max" data-tray-max hidden>{L('table.max')}</span>
+      <span class="sp"></span>
+      <button type="button" class="btn ghost" data-tray-clear>{L('table.clear')}</button>
+      <a class="btn" data-tray-go href={P(R.compare)} data-base={P(R.compare)}>{L('table.compareGo')} <Icon name="arrow" size={14} /></a>
+    </div>
+  </div>
+</div>

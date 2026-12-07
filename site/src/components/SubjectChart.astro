@@ -1,0 +1,40 @@
+---
+import { t, path } from '../lib/i18n.js';
+import { fmt } from '../lib/format.js';
+import { SUBJECTS } from '../lib/chartdata.js';
+import { R } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en'; board: any; limit?: number }
+const { lang, board, limit } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const withSubjects = board.models
+  .filter((m) => m.scores.dtm?.breakdown)
+  .sort((a, b) => b.scores.dtm.score - a.scores.dtm.score);
+const rows = limit ? withSubjects.slice(0, limit) : withSubjects;
+const data = {
+  lang,
+  chance: board.tasks.find((x) => x.id === 'dtm')?.chance ?? 25,
+  chanceLabel: L('tasks.chance', { v: fmt(board.tasks.find((x) => x.id === 'dtm')?.chance ?? 25, lang).replace(/[,.]0$/, '') }),
+  subjects: SUBJECTS.map((s) => ({ id: s.id, colour: s.colour, shape: s.shape, label: L(`subject.${s.id}`) })),
+  rows: rows.map((m) => ({
+    name: m.name,
+    href: path(lang, R.model(m.slug)),
+    s: Object.fromEntries(SUBJECTS.filter((s) => m.scores.dtm.breakdown[s.id]).map((s) => {
+      const c = m.scores.dtm.breakdown[s.id];
+      return [s.id, { v: c.score, f: fmt(c.score, lang), lo: c.ci_low, hi: c.ci_high }];
+    })),
+  })),
+};
+---
+{rows.length > 0 && (
+  <Fragment>
+    <div class="key">
+      {SUBJECTS.map((s) => <span><i class={`mk ${s.shape}`} style={`--k:var(${s.colour})`}></i>{L(`subject.${s.id}`)}</span>)}
+      <span><i class="vline"></i>{data.chanceLabel}</span>
+    </div>
+    <div class="fig fig-subj" data-chart="subjects" style={`--rows:${rows.length}`}>
+      <script type="application/json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+      <svg role="img" aria-label={L('chart.subj.title')}></svg>
+    </div>
+  </Fragment>
+)}

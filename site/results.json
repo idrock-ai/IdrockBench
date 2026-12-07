@@ -1,7 +1,7 @@
 {
   "suite": "core",
   "suiteDescription": "Tracks whose numbers are considered publishable. A task joins this suite only once its dataset validates clean and its scoring has golden tests.",
-  "generatedAt": "2026-12-07T16:39:16+00:00",
+  "generatedAt": "2026-12-07T19:15:36+00:00",
   "tasks": [
     {
       "id": "dtm",
@@ -1063,6 +1063,149 @@
       "tiedWith": []
     },
     {
+      "model": "Qwen4 35B-A3B",
+      "organization": "Alibaba",
+      "license": "apache-2.0",
+      "openWeights": true,
+      "weightsUrl": "https://huggingface.co/Qwen",
+      "quantization": "Q4_K_M",
+      "reasoning": {
+        "label": "no-think",
+        "byTask": {
+          "dtm": "off",
+          "reasoning_uz": "off",
+          "translation_uz": "off",
+          "ifeval_uz": "off",
+          "zarbulmasal": "off",
+          "zarbulmasal_mc": "off"
+        }
+      },
+      "composite": 38.37,
+      "complete": true,
+      "missing": [],
+      "withheld": {},
+      "scores": {
+        "dtm": {
+          "score": 45.59,
+          "ci_low": 43.45,
+          "ci_high": 47.74,
+          "n": 2062,
+          "n_items": 2062,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 25.0,
+          "task_version": "2.1",
+          "dataset_sha256": "6cca87ac3457",
+          "provisional": false,
+          "at_or_below_chance": false,
+          "breakdown": {
+            "fizika": {
+              "score": 52.85,
+              "ci_low": 47.98,
+              "ci_high": 57.68,
+              "n": 403
+            },
+            "matematika": {
+              "score": 42.78,
+              "ci_low": 39.23,
+              "ci_high": 46.4,
+              "n": 727
+            },
+            "ona_tili": {
+              "score": 34.04,
+              "ci_low": 29.69,
+              "ci_high": 38.68,
+              "n": 423
+            },
+            "tarix": {
+              "score": 53.44,
+              "ci_low": 49.1,
+              "ci_high": 57.73,
+              "n": 509
+            }
+          }
+        },
+        "reasoning_uz": {
+          "score": 55.4,
+          "ci_low": 45.0,
+          "ci_high": 65.34,
+          "n": 88,
+          "n_items": 100,
+          "coverage": 0.88,
+          "unparsed_rate": 0.0,
+          "chance": 15.6,
+          "task_version": "2.0",
+          "dataset_sha256": "8070ec68a5d9",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "translation_uz": {
+          "score": 48.98,
+          "ci_low": 47.68,
+          "ci_high": 50.03,
+          "n": 800,
+          "n_items": 800,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 0.0,
+          "task_version": "2.0",
+          "dataset_sha256": "fba5fb626edb",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "ifeval_uz": {
+          "score": 62.92,
+          "ci_low": 58.34,
+          "ci_high": 67.28,
+          "n": 535,
+          "n_items": 535,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 0.0,
+          "task_version": "2.0",
+          "dataset_sha256": "e3d301f09160",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "zarbulmasal": {
+          "score": 3.32,
+          "ci_low": 1.87,
+          "ci_high": 5.85,
+          "n": 331,
+          "n_items": 331,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 0.0,
+          "task_version": "1.0",
+          "dataset_sha256": "dc5cdb83b8b0",
+          "provisional": false,
+          "at_or_below_chance": false
+        },
+        "zarbulmasal_mc": {
+          "score": 55.29,
+          "ci_low": 49.9,
+          "ci_high": 60.55,
+          "n": 331,
+          "n_items": 331,
+          "coverage": 1.0,
+          "unparsed_rate": 0.0,
+          "chance": 25.0,
+          "task_version": "1.0",
+          "dataset_sha256": "dc5cdb83b8b0",
+          "provisional": false,
+          "at_or_below_chance": false
+        }
+      },
+      "runId": "qwen4-35b-a3b",
+      "runDate": "2026-12-07",
+      "harnessVersion": "2.0.0",
+      "harnessCommit": "260b6614ae09",
+      "temperature": 0.0,
+      "provenance": "organiser-run",
+      "rank": 8,
+      "tiedWith": []
+    },
+    {
       "model": "Gemma 4 12B",
       "organization": "Google",
       "license": "gemma",
@@ -1202,7 +1345,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 8,
+      "rank": 9,
       "tiedWith": []
     },
     {
@@ -1345,7 +1488,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 9,
+      "rank": 10,
       "tiedWith": []
     },
     {
@@ -1488,7 +1631,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 10,
+      "rank": 11,
       "tiedWith": []
     },
     {
@@ -1631,7 +1774,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 11,
+      "rank": 12,
       "tiedWith": []
     },
     {
@@ -1774,7 +1917,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 12,
+      "rank": 13,
       "tiedWith": []
     },
     {
@@ -1911,7 +2054,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 13,
+      "rank": 14,
       "tiedWith": []
     },
     {
@@ -2054,7 +2197,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 14,
+      "rank": 15,
       "tiedWith": []
     },
     {
@@ -2197,7 +2340,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 15,
+      "rank": 16,
       "tiedWith": []
     },
     {
@@ -2334,7 +2477,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 16,
+      "rank": 17,
       "tiedWith": []
     },
     {
@@ -2477,7 +2620,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 17,
+      "rank": 18,
       "tiedWith": []
     },
     {
@@ -2614,7 +2757,7 @@
       "harnessCommit": "unknown",
       "temperature": 0.0,
       "provenance": "organiser-run",
-      "rank": 18,
+      "rank": 19,
       "tiedWith": []
     }
   ]

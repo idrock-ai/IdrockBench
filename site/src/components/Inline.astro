@@ -1,0 +1,11 @@
+---
+// Renders a content string: `backticks` become <code>, {email} a mail link.
+import { EMAIL } from '../lib/routes.js';
+
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = text.split(/(`[^`]+`|\{email\})/g).filter(Boolean);
+---
+{parts.map((s) => s === '{email}'
+  ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+  : s.startsWith('`') ? <code>{s.slice(1, -1)}</code> : s)}

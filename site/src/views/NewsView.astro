@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../lib/i18n.js';
+import { fmtDate } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { CHANGELOG } from '../data/changelog.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const board = loadBoard();
+const current = board.generatedAt.slice(0, 10);
+const entries = CHANGELOG.slice().sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base lang={lang} view="yangiliklar" title={L('nav.news')}>
+  <div class="wrap">
+    <header class="phd">
+      <div><h1>{L('nav.news')}</h1></div>
+    </header>
+    <ol class="news">
+      {entries.map((e) => (
+        <li>
+          <article class="nw" id={e.date} aria-labelledby={`n-${e.date}`}>
+            <time datetime={e.date}>{fmtDate(e.date, lang)}</time>
+            <div>
+              <h2 id={`n-${e.date}`}>{e[lang].title}</h2>
+              <ul>{e[lang].items.map((x) => <li>{x}</li>)}</ul>
+              <p class="tags">
+                {e.tags.map((x) => <span class="chip">{L(`news.tag.${x}`)}</span>)}
+              </p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

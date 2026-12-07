@@ -1,9 +1,19 @@
 {
   "name": "eval-idrock-uz",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "description": "idrock eval — Uzbek LLM benchmark static site",
   "scripts": {
-    "build": "node build.js"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test \"test/unit/**/*.test.js\"",
+    "test:site": "node --test \"test/site/**/*.test.js\""
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "astro": "^7.4.14",
+    "yaml": "^2.9.1"
   }
 }

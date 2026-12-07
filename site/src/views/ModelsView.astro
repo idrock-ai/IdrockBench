@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, path } from '../lib/i18n.js';
+import { fmt, fmtQuant } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { R } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const board = loadBoard();
+const size = (p) => (p == null ? '—' : `${fmt(p, lang, p % 1 ? 2 : 0)}B`);
+---
+<Base lang={lang} view="modellar" title={L('models.title')}>
+  <div class="wrap">
+    <header class="phd"><h1>{L('models.title')}</h1></header>
+    <div class="tcard">
+    <table class="mt mi">
+      <thead><tr>
+        <th class="rk">#</th><th>{L('table.model')}</th><th>{L('models.col.org')}</th><th>{L('table.family')}</th>
+        <th class="n">{L('models.col.size')}</th><th>{L('models.col.quant')}</th><th>{L('models.col.licence')}</th><th class="n">{L('table.overall')}</th>
+      </tr></thead>
+      <tbody>
+        {board.models.map((m) => (
+          <tr data-slug={m.slug}>
+            <td class="rk">{m.rankLabel}</td>
+            <td><a href={P(R.model(m.slug))}><strong>{m.name}</strong></a>{m.origin === 'uz' && <span class="badge uz">UZ</span>}</td>
+            <td>{m.org}</td>
+            <td>{m.family ?? '—'}</td>
+            <td class="n">{size(m.paramsB)}</td>
+            <td>{fmtQuant(m.quant) || '—'}</td>
+            <td>{m.license}</td>
+            <td class="n"><b>{fmt(m.composite, lang, 2)}</b></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</Base>

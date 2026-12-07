@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import '../styles/data.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { t, LANGS, swapLang } from '../lib/i18n.js';
+
+interface Props {
+  lang: 'uz' | 'en';
+  title?: string;
+  board?: 'matn' | 'stt' | 'tts';
+  view?: string;
+  description?: string;
+}
+const { lang, title, board = 'matn', view, description } = Astro.props;
+const fullTitle = title ? `${title} · idrock eval` : 'idrock eval';
+const desc = description ?? t(lang, 'site.description');
+const here = Astro.url.pathname;
+const canonical = new URL(here, Astro.site).href;
+---
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(swapLang(here, l), Astro.site).href} />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('theme');
+        if (s === 'dark' || s === 'light') document.documentElement.dataset.theme = s;
+      } catch (e) {}
+    </script>
+    {lang === 'uz' && here === '/' && (
+      <script is:inline>
+        if (/[?&]lang=en\b/.test(location.search)) location.replace('/en/');
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang, 'site.skip')}</a>
+    <Navbar lang={lang} board={board} view={view} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/theme.js';
+      import '../scripts/nav.js';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip { position: absolute; left: 12px; top: -48px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 6px; }
+  .skip:focus { top: 8px; }
+</style>

@@ -1,0 +1,10 @@
+---
+import TaskView from '../../views/TaskView.astro';
+import { TASKS } from '../../lib/tasks.js';
+
+export function getStaticPaths() {
+  return TASKS.map((x) => ({ params: { task: x.slug } }));
+}
+const { task } = Astro.params;
+---
+<TaskView lang="uz" slug={task} />

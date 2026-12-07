@@ -1,0 +1,47 @@
+---
+import { t, path } from '../lib/i18n.js';
+import { fmt } from '../lib/format.js';
+import { R } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en'; board: any; task: any }
+const { lang, board, task } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const rows = board.models
+  .filter((m) => m.scores[task.id])
+  .sort((a, b) => b.scores[task.id].score - a.scores[task.id].score || (a.rank ?? 1e9) - (b.rank ?? 1e9));
+const lows = rows.map((m) => m.scores[task.id].ci_low ?? m.scores[task.id].score);
+const highs = rows.map((m) => m.scores[task.id].ci_high ?? m.scores[task.id].score);
+const lo = Math.max(0, Math.floor(Math.min(...lows, task.chance || Infinity) / 10) * 10);
+const hi = Math.min(100, Math.ceil(Math.max(...highs) / 10) * 10);
+const pos = (v: number) => `${(((v - lo) / (hi - lo)) * 100).toFixed(2)}%`;
+const ticks = [];
+for (let v = lo; v <= hi; v += hi - lo > 50 ? 20 : 10) ticks.push(v);
+const chance = task.chance > 0 ? task.chance : null;
+---
+<div class="dw" role="list">
+  <div class="dw-row head" aria-hidden="true">
+    <span></span>
+    <div class="trk">{chance != null && <span class="chl" style={`left:${pos(chance)}`}>{L('tasks.chance', { v: fmt(chance, lang).replace(/[,.]0$/, '') })}</span>}</div>
+    <span></span>
+  </div>
+  {rows.map((m) => {
+    const c = m.scores[task.id];
+    const cls = ['dot', c.provisional ? 'p' : '', c.at_or_below_chance ? 'c' : '', m.origin === 'uz' ? 'uz' : ''].filter(Boolean).join(' ');
+    return (
+      <div class="dw-row" role="listitem" data-slug={m.slug}>
+        <a href={path(lang, R.model(m.slug))}>{m.name}{m.origin === 'uz' && <span class="badge uz">UZ</span>}</a>
+        <div class="trk">
+          {c.ci_low != null && <s style={`left:${pos(c.ci_low)};width:calc(${pos(c.ci_high)} - ${pos(c.ci_low)})`}></s>}
+          <b class={cls} style={`left:${pos(c.score)}`}></b>
+        </div>
+        <span class:list={['v', { warn: c.provisional, muted: c.at_or_below_chance }]}>{fmt(c.score, lang)}</span>
+      </div>
+    );
+  })}
+  <div class="dw-row axis-row" aria-hidden="true">
+    <span></span>
+    <div class="axis">{ticks.map((v) => <span style={`left:${pos(v)}`}>{v}</span>)}</div>
+    <span></span>
+  </div>
+  {chance != null && <span class="ch" data-chance={chance} style={`--f:${((chance - lo) / (hi - lo)).toFixed(4)}`} aria-hidden="true"></span>}
+</div><!-- /dw -->

@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import ChartCard from '../components/ChartCard.astro';
+import ScatterChart from '../components/ScatterChart.astro';
+import ScatterTable from '../components/ScatterTable.astro';
+import SubjectChart from '../components/SubjectChart.astro';
+import SubjectTable from '../components/SubjectTable.astro';
+import DotWhisker from '../components/DotWhisker.astro';
+import Icon from '../components/Icon.astro';
+import { t, path } from '../lib/i18n.js';
+import { fmtDate } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { R } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const board = loadBoard();
+const source = `eval.idrock.uz · ${board.generatedAt.slice(0, 10)}`;
+const subjectModels = board.models.filter((m) => m.scores.dtm?.breakdown).length;
+const sizedModels = board.models.filter((m) => m.paramsB != null && m.composite != null).length;
+---
+<Base lang={lang} view="grafiklar" title={L('nav.charts')}>
+  <div class="wrap">
+    <header class="phd">
+      <h1>{L('nav.charts')}</h1>
+    </header>
+
+    <div class="ccs">
+      <ChartCard lang={lang} id="chart-size" title={L('chart.size.title')} sub={L('chart.size.sub')} source={source} count={L('chart.models', { n: sizedModels })}>
+        <ScatterChart slot="chart" lang={lang} board={board} />
+        <ScatterTable slot="table" lang={lang} board={board} />
+      </ChartCard>
+      <ChartCard lang={lang} id="chart-subjects" title={L('chart.subj.title')} sub={L('chart.subj.sub')} source={source} count={L('chart.models', { n: subjectModels })}>
+        <SubjectChart slot="chart" lang={lang} board={board} />
+        <SubjectTable slot="table" lang={lang} board={board} />
+      </ChartCard>
+    </div>
+
+    <section class="sec" aria-labelledby="h-bytask">
+      <div class="sh"><h2 id="h-bytask">{L('charts.byTask')}</h2></div>
+      <div class="ccs">
+        {board.tasks.map((x) => {
+          return (
+            <figure class="cc dwc" id={`dw-${x.slug}`}>
+              <figcaption class="cch">
+                <div>
+                  <h3>{L(`task.${x.id}.name`)}</h3>
+                  <p>{L(`task.${x.id}.full`)}</p>
+                </div>
+                <a class="lnk" href={P(R.task(x.slug))}>{L('task.ranking')} <Icon name="arrow" size={13} /></a>
+              </figcaption>
+              <div class="ccb"><DotWhisker lang={lang} board={board} task={x} /></div>
+            </figure>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+  <script>
+    import '../scripts/charts.js';
+  </script>
+</Base>

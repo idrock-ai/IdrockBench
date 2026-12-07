@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { t, path } from '../lib/i18n.js';
+import { fmt } from '../lib/format.js';
+import { loadBoard } from '../lib/board.js';
+import { taskRank, median } from '../lib/stats.js';
+import { R } from '../lib/routes.js';
+import { partnerOf } from '../lib/compare.js';
+
+interface Props { lang: 'uz' | 'en'; slug: string }
+const { lang, slug } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const board = loadBoard();
+const m = board.models.find((x) => x.slug === slug);
+const n = board.models.length;
+const tasks = board.tasks;
+const leader = board.models.find((x) => x.rank === 1);
+const others = board.models.filter((x) => x.composite != null);
+const maxC = Math.ceil(Math.max(...others.map((x) => x.composite)) / 10) * 10;
+const covered = tasks.filter((x) => m.scores[x.id]).length;
+const pct = (v: number) => `${Math.max(0, Math.min(100, v)).toFixed(1)}%`;
+const family = m.family ? board.models.filter((x) => x.family === m.family).sort((a, b) => (a.paramsB ?? 0) - (b.paramsB ?? 0)) : [];
+const famMax = Math.max(1, ...family.map((x) => x.composite ?? 0));
+const famWords = (m.family ?? '').split(' ');
+const short = (name: string) => name.split(' ').filter((w) => !famWords.includes(w)).join(' ') || name;
+const missing = tasks.filter((x) => !m.scores[x.id]).map((x) => L(`task.${x.id}.name`)).join(', ');
+const otherSlug = partnerOf(board.models, slug);
+const scoreDesc = tasks.map((x) => m.scores[x.id] ? `${L(`task.${x.id}.name`)} ${fmt(m.scores[x.id].score, lang)}` : null).filter(Boolean).join(', ');
+---
+<Base lang={lang} view="modellar" title={m.name} description={`${m.name}: ${L('tiles.overall')} ${fmt(m.composite, lang, 2)}, ${scoreDesc}`}>
+  <div class="wrap">
+    <nav class="bc" aria-label="breadcrumb">
+      <a href={P(R.home)}>{L('board.matn')}</a><span>/</span>
+      <a href={P(R.models)}>{L('nav.models')}</a><span>/</span>
+      <details class="bpill bc-pill">
+        <summary aria-label={L('model.switch')}>{m.name}<Icon name="chevron" size={14} /></summary>
+        <div class="pop pop-scroll">
+          {board.models.map((x) => <a href={P(R.model(x.slug))} class:list={{ on: x.slug === slug }} aria-current={x.slug === slug ? 'page' : undefined}>{x.name}</a>)}
+        </div>
+      </details>
+    </nav>
+
+    <header class="dh">
+      <div>
+        <div class="org">{m.org}{m.family && <Fragment> · {L('model.familyOf', { f: m.family })}</Fragment>}</div>
+        <h1>{m.name}{m.origin === 'uz' && <span class="badge uz">UZ</span>}</h1>
+        <div class="chips">
+          {m.paramsB != null && <span class="chip">{L('chart.tip.params', { v: fmt(m.paramsB, lang, m.paramsB % 1 ? 2 : 0) })}</span>}
+          <span class="chip">{L('model.licence', { l: m.license })}</span>
+          <span class="chip">{L(m.openWeights ? 'model.open' : 'model.closed')}</span>
+        </div>
+      </div>
+      <div class="acts">
+        {otherSlug && <a class="btn" href={`${P(R.compare)}?m=${slug},${otherSlug}`}>{L('nav.compare')}</a>}
+        {m.weightsUrl && <a class="btn" href={m.weightsUrl} rel="noopener">{L('model.weights')} <Icon name="external" /></a>}
+      </div>
+    </header>
+
+    <div class="tiles t3">
+      <dl>
+        <div>
+          <dt>{L('tiles.overall')}</dt>
+          <dd><b>{fmt(m.composite, lang, 2)}</b>
+            <span class="rul" aria-hidden="true">{others.map((x) => <i class:list={{ me: x.slug === slug }} style={`left:${((x.composite / maxC) * 100).toFixed(1)}%`}></i>)}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>{L('tiles.rank')}</dt>
+          <dd><b>{m.rankLabel} / {n}</b>
+            <span>{m.rank === 1 ? L('tiles.isLeader') : L('tiles.leader', { name: leader.name, v: fmt(leader.composite, lang, 2), d: fmt(leader.composite - m.composite, lang, 2) })}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>{L('tiles.coverage')}</dt>
+          <dd><b>{covered} / {tasks.length}</b>
+            {missing && <span>{L('tiles.notCounted', { tasks: missing })}</span>}
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class:list={['split', { solo: family.length < 2 }]}>
+      <section aria-labelledby="h-res">
+        <h2 id="h-res" class="h3">{L('model.results')}</h2>
+        <div class="prof" role="table">
+          <div class="prow-h" role="row"><span role="columnheader">{L('model.col.task')}</span><span role="columnheader">0 — 100</span><span role="columnheader">{L('model.col.score')}</span><span role="columnheader">{L('model.col.rank')}</span></div>
+          {tasks.map((x) => {
+            const c = m.scores[x.id];
+            const rk = taskRank(board.models, m, x.id);
+            const med = median(board.models.map((y) => y.scores[x.id]?.score));
+            return (
+              <div class="pr" role="row" data-slug={x.id}>
+                <a role="cell" href={P(R.task(x.slug))}>{L(`task.${x.id}.name`)}</a>
+                <span role="cell" class="trk">
+                  {c && c.ci_low != null && <i style={`left:${pct(c.ci_low)};width:${pct(Math.max(c.ci_high - c.ci_low, 0.8))}`}></i>}
+                  {med != null && <u style={`left:${pct(med)}`}></u>}
+                  {c && <b class:list={{ p: c.provisional, c: c.at_or_below_chance }} style={`left:${pct(c.score)}`}></b>}
+                </span>
+                <span role="cell" class:list={['v', { warn: c?.provisional, muted: c?.at_or_below_chance, wh: !c }]}>{c ? fmt(c.score, lang) : '—'}</span>
+                <span role="cell" class="k">{rk ? <Fragment><b>{rk[0]}</b> / {rk[1]}</Fragment> : ''}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        {m.scores.dtm?.breakdown && (
+          <div class="subj-mini">
+            <h3 class="h4">{L('exp.subjects')}</h3>
+            {['matematika', 'tarix', 'ona_tili', 'fizika'].filter((s) => m.scores.dtm.breakdown[s]).map((s) => (
+              <div class="mini"><span>{L(`subject.${s}`)}</span><i style={`width:${pct(m.scores.dtm.breakdown[s].score)}`}></i><span>{fmt(m.scores.dtm.breakdown[s].score, lang)}</span></div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {family.length > 1 && (
+        <aside class="side">
+          <div class="panel">
+            <h2 class="h4">{L('model.familyOf', { f: m.family })}</h2>
+            <ol class="fam">
+              {family.map((x) => (
+                <li class={x.slug === slug ? 'me' : undefined}>
+                  <a href={P(R.model(x.slug))}>{short(x.name)}</a>
+                  <i style={`width:${(((x.composite ?? 0) / famMax) * 100).toFixed(1)}%`}></i>
+                  <span>{fmt(x.composite, lang, 2)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </aside>
+      )}
+    </div>
+  </div>
+</Base>

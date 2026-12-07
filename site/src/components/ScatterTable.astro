@@ -1,0 +1,15 @@
+---
+import { t } from '../lib/i18n.js';
+import { fmt } from '../lib/format.js';
+interface Props { lang: 'uz' | 'en'; board: any }
+const { lang, board } = Astro.props;
+const L = (k: string) => t(lang, k);
+---
+<table class="mini-table">
+  <thead><tr><th>{L('table.model')}</th><th>{L('table.family')}</th><th class="n">{L('chart.size.params')}</th><th class="n">{L('table.overall')}</th></tr></thead>
+  <tbody>
+    {board.models.map((m) => (
+      <tr><td>{m.name}</td><td>{m.family ?? '—'}</td><td class="n">{m.paramsB != null ? fmt(m.paramsB, lang, m.paramsB % 1 ? 2 : 0) : '—'}</td><td class="n">{fmt(m.composite, lang, 2)}</td></tr>
+    ))}
+  </tbody>
+</table>

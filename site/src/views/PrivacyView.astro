@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Inline from '../components/Inline.astro';
+import { PRIVACY } from '../data/privacy.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const N = PRIVACY[lang];
+---
+<Base lang={lang} view="maxfiylik" title={N.title}>
+  <div class="wrap">
+    <header class="phd"><div><h1>{N.title}</h1></div></header>
+    <article class="prose solo">
+      {N.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.p.map((x) => <p><Inline text={x} /></p>)}
+        </section>
+      ))}
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, path } from '../lib/i18n.js';
+import { loadBoard } from '../lib/board.js';
+import { R } from '../lib/routes.js';
+
+interface Props { lang: 'uz' | 'en' }
+const { lang } = Astro.props;
+const L = (k: string, v?: Record<string, unknown>) => t(lang, k, v);
+const P = (p: string) => path(lang, p);
+const board = loadBoard();
+const pick = (c) => c && { score: c.score, ci_low: c.ci_low, ci_high: c.ci_high, provisional: c.provisional, at_or_below_chance: c.at_or_below_chance, ...(c.breakdown ? { breakdown: c.breakdown } : {}) };
+const data = {
+  lang,
+  models: board.models.map((m) => ({
+    slug: m.slug, name: m.name, org: m.org, rank: m.rank, rankLabel: m.rankLabel, composite: m.composite,
+    href: P(R.model(m.slug)),
+    scores: Object.fromEntries(Object.entries(m.scores).map(([k, c]) => [k, pick(c)])),
+  })),
+  tasks: board.tasks.map((x) => ({ id: x.id, chance: x.chance, name: L(`task.${x.id}.name`), href: P(R.task(x.slug)) })),
+  subjects: Object.fromEntries(['matematika', 'tarix', 'ona_tili', 'fizika'].map((s) => [s, L(`subject.${s}`)])),
+  s: {
+    task: L('model.col.task'), overall: L('table.overall'), diff: L('compare.diff'),
+    subjects: L('exp.subjects'), remove: L('compare.remove', { name: '#' }),
+    partialTitle: L('table.partialTitle', { used: '#u', total: '#t' }),
+  },
+};
+---
+<Base lang={lang} view="solishtirish" title={L('compare.title')}>
+  <div class="wrap">
+    <header class="phd">
+      <h1>{L('compare.title')}</h1>
+    </header>
+    <div class="cmp-pick" data-cmp-pick>
+      <div class="cmp-chips" data-cmp-chips></div>
+      <label class="sel">
+        <span class="visually-hidden">{L('compare.add')}</span>
+        <select data-cmp-add><option value="">{L('compare.add')}…</option></select>
+      </label>
+      <span class="small" data-cmp-max hidden>{L('table.max')}</span>
+    </div>
+    <div class="cmp-wrap" data-cmp-out>
+      <noscript><p>{L('compare.noscript')}</p></noscript>
+    </div>
+  </div>
+  <script type="application/json" data-cmp-data set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+  <script>
+    import '../scripts/compare.js';
+  </script>
+</Base>

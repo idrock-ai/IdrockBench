@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "idrock eval — Uzbek LLM benchmark static site",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

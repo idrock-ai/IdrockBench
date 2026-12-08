@@ -1,0 +1,802 @@
+{
+  "run_id": "qwen4-35b-a3b-bf16",
+  "model": "Qwen4 35B-A3B BF16",
+  "provider": "ollama",
+  "model_revision": "",
+  "quantization": "BF16",
+  "organization": "Alibaba",
+  "license": "apache-2.0",
+  "weights_url": "https://huggingface.co/Qwen",
+  "temperature": 0.0,
+  "top_p": null,
+  "seed": 0,
+  "max_tokens": {
+    "dtm": 1024,
+    "reasoning_uz": 8192,
+    "translation_uz": 1024,
+    "ifeval_uz": 2560,
+    "zarbulmasal": 256,
+    "zarbulmasal_mc": 256
+  },
+  "reasoning": "off",
+  "chat_template": true,
+  "harness_version": "2.0.0",
+  "harness_git_sha": "260b6614ae090869c649f866f4cf8dbede297074-dirty",
+  "python_version": "3.12.3",
+  "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+  "package_versions": {},
+  "started_at": "2026-12-08T02:19:48+00:00",
+  "finished_at": "2026-12-08T08:58:37+00:00",
+  "tasks": {
+    "dtm": {
+      "task_version": "2.1",
+      "dataset": "dtm_public.json",
+      "dataset_sha256": "6cca87ac3457631c0e33ac770cdb19f774f9c403b8fca2ac65001dc109b50eed",
+      "max_tokens": 1024,
+      "reasoning": "off",
+      "concurrency": 1,
+      "timeout": 300,
+      "options": {
+        "shuffle_options": true,
+        "answer_only": true
+      },
+      "n_items": 2062,
+      "n_scored": 2061,
+      "metrics": {
+        "primary": 47.36,
+        "accuracy": 47.36,
+        "ci_low": 45.21,
+        "ci_high": 49.51,
+        "n": 2061
+      },
+      "diagnostics": {
+        "n_items": 2062,
+        "n_scored": 2061,
+        "unparsed_rate": 0.0005,
+        "truncated_rate": 0.0,
+        "error_rate": 0.0,
+        "refusal_rate": 0.0,
+        "coverage": 0.9995,
+        "strategies": {
+          "bare-letter": 1929,
+          "bold": 128,
+          "option-label": 3,
+          "no-match": 1,
+          "answer-cue": 1
+        },
+        "chance_level": 0.25,
+        "at_or_below_chance": false
+      },
+      "breakdown": {
+        "subject": {
+          "fizika": {
+            "accuracy": 54.59,
+            "ci_low": 49.71,
+            "ci_high": 59.39,
+            "n": 403,
+            "n_items": 403,
+            "coverage": 1.0
+          },
+          "matematika": {
+            "accuracy": 43.94,
+            "ci_low": 40.37,
+            "ci_high": 47.57,
+            "n": 726,
+            "n_items": 727,
+            "coverage": 0.9986
+          },
+          "ona_tili": {
+            "accuracy": 39.01,
+            "ci_low": 34.48,
+            "ci_high": 43.73,
+            "n": 423,
+            "n_items": 423,
+            "coverage": 1.0
+          },
+          "tarix": {
+            "accuracy": 53.44,
+            "ci_low": 49.1,
+            "ci_high": 57.73,
+            "n": 509,
+            "n_items": 509,
+            "coverage": 1.0
+          }
+        }
+      }
+    },
+    "reasoning_uz": {
+      "task_version": "2.0",
+      "dataset": "reasoning_uz.json",
+      "dataset_sha256": "8070ec68a5d921a06775498584a5bda92ffb773f60b0d41fb1c47d98ba3908d4",
+      "max_tokens": 8192,
+      "reasoning": "off",
+      "concurrency": 1,
+      "timeout": 1200,
+      "options": {},
+      "n_items": 100,
+      "n_scored": 86,
+      "metrics": {
+        "primary": 64.68,
+        "accuracy": 64.68,
+        "ci_low": 54.15,
+        "ci_high": 73.96,
+        "n": 86
+      },
+      "diagnostics": {
+        "n_items": 100,
+        "n_scored": 86,
+        "unparsed_rate": 0.0,
+        "truncated_rate": 0.14,
+        "error_rate": 0.0,
+        "refusal_rate": 0.0,
+        "coverage": 0.86,
+        "strategies": {
+          "bold": 50,
+          "<solution>": 36,
+          "no-match": 14
+        },
+        "chance_level": 0.156,
+        "at_or_below_chance": false
+      },
+      "breakdown": {
+        "task": {
+          "spatial": {
+            "accuracy": 60.0,
+            "ci_low": 46.18,
+            "ci_high": 72.39,
+            "n": 50,
+            "n_items": 50,
+            "coverage": 1.0
+          },
+          "zebra_puzzle": {
+            "accuracy": 71.18,
+            "ci_low": 54.93,
+            "ci_high": 83.35,
+            "n": 36,
+            "n_items": 50,
+            "coverage": 0.72
+          }
+        }
+      }
+    },
+    "translation_uz": {
+      "task_version": "2.0",
+      "dataset": "translation_flores_devtest.json",
+      "dataset_sha256": "fba5fb626edbbd793b19c97b5f7c6e4ca336a548f5908eba4de123d1ceb5ca54",
+      "max_tokens": 1024,
+      "reasoning": "off",
+      "concurrency": 1,
+      "timeout": 300,
+      "options": {
+        "directions": [
+          "uz_en",
+          "en_uz",
+          "uz_ru",
+          "ru_uz"
+        ],
+        "eval_splits": [
+          "devtest"
+        ]
+      },
+      "n_items": 800,
+      "n_scored": 800,
+      "metrics": {
+        "primary": 49.64,
+        "n_segments": 800,
+        "chrf2pp": 49.64,
+        "chrf2pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+        "bleu": 20.38,
+        "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+        "spbleu": null,
+        "cyrillic_output_rate": 0.2938,
+        "normalization": "NFC; apostrophes folded to U+02BB",
+        "ci_low": 48.4,
+        "ci_high": 50.72,
+        "ci_method": "segment bootstrap, 500 resamples",
+        "n": 800,
+        "by_direction": {
+          "en_uz": {
+            "n_segments": 200,
+            "chrf2pp": 51.28,
+            "chrf2pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+            "bleu": 15.81,
+            "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+            "spbleu": null,
+            "cyrillic_output_rate": 0.0,
+            "normalization": "NFC; apostrophes folded to U+02BB"
+          },
+          "ru_uz": {
+            "n_segments": 200,
+            "chrf2pp": 40.2,
+            "chrf2pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+            "bleu": 10.88,
+            "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+            "spbleu": null,
+            "cyrillic_output_rate": 0.185,
+            "normalization": "NFC; apostrophes folded to U+02BB"
+          },
+          "uz_en": {
+            "n_segments": 200,
+            "chrf2pp": 59.98,
+            "chrf2pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+            "bleu": 31.85,
+            "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+            "spbleu": null,
+            "cyrillic_output_rate": 0.0,
+            "normalization": "NFC; apostrophes folded to U+02BB"
+          },
+          "uz_ru": {
+            "n_segments": 200,
+            "chrf2pp": 47.41,
+            "chrf2pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+            "bleu": 19.91,
+            "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+            "spbleu": null,
+            "cyrillic_output_rate": 0.99,
+            "normalization": "NFC; apostrophes folded to U+02BB"
+          }
+        },
+        "chrf2pp_macro": 49.72
+      },
+      "diagnostics": {
+        "n_items": 800,
+        "n_scored": 800,
+        "unparsed_rate": 0.0,
+        "truncated_rate": 0.0,
+        "error_rate": 0.0,
+        "refusal_rate": 0.0,
+        "coverage": 1.0,
+        "strategies": {
+          "last-line": 800
+        },
+        "chance_level": 0.0
+      },
+      "breakdown": {
+        "direction": {
+          "en_uz": {
+            "accuracy": 51.37,
+            "ci_low": 44.48,
+            "ci_high": 58.21,
+            "n": 200,
+            "n_items": 200,
+            "coverage": 1.0
+          },
+          "ru_uz": {
+            "accuracy": 38.86,
+            "ci_low": 32.37,
+            "ci_high": 45.76,
+            "n": 200,
+            "n_items": 200,
+            "coverage": 1.0
+          },
+          "uz_en": {
+            "accuracy": 59.68,
+            "ci_low": 52.76,
+            "ci_high": 66.24,
+            "n": 200,
+            "n_items": 200,
+            "coverage": 1.0
+          },
+          "uz_ru": {
+            "accuracy": 47.13,
+            "ci_low": 40.33,
+            "ci_high": 54.04,
+            "n": 200,
+            "n_items": 200,
+            "coverage": 1.0
+          }
+        }
+      }
+    },
+    "ifeval_uz": {
+      "task_version": "2.0",
+      "dataset": "ifeval_uz.json",
+      "dataset_sha256": "e3d301f09160074fd9a8b081188a5b9b85783643535aa8b779f6e488bd9b6d6a",
+      "max_tokens": 2560,
+      "reasoning": "off",
+      "concurrency": 1,
+      "timeout": 300,
+      "options": {
+        "score_recalibrated": true,
+        "word_count_factor": 1.0
+      },
+      "n_items": 535,
+      "n_scored": 534,
+      "metrics": {
+        "primary": 63.29,
+        "prompt_strict": 63.29,
+        "ci_low": 58.71,
+        "ci_high": 67.64,
+        "prompt_loose": 66.89,
+        "inst_strict": 70.93,
+        "inst_loose": 74.75,
+        "n": 444,
+        "constraints_evaluated": 602,
+        "constraints_excluded": 217,
+        "constraint_coverage": 0.735,
+        "exclusion_reasons": {
+          "not-meaningful-in-uzbek": 120,
+          "kwargs-not-localised": 97
+        },
+        "by_instruction_type": {
+          "combination:repeat_prompt": {
+            "n": 41,
+            "strict": 14.6,
+            "loose": 14.6
+          },
+          "combination:two_responses": {
+            "n": 24,
+            "strict": 79.2,
+            "loose": 79.2
+          },
+          "detectable_content:number_placeholders": {
+            "n": 27,
+            "strict": 85.2,
+            "loose": 85.2
+          },
+          "detectable_content:postscript": {
+            "n": 26,
+            "strict": 57.7,
+            "loose": 57.7
+          },
+          "detectable_format:json_format": {
+            "n": 17,
+            "strict": 76.5,
+            "loose": 76.5
+          },
+          "detectable_format:number_bullet_lists": {
+            "n": 31,
+            "strict": 64.5,
+            "loose": 64.5
+          },
+          "detectable_format:number_highlighted_sections": {
+            "n": 48,
+            "strict": 91.7,
+            "loose": 91.7
+          },
+          "detectable_format:title": {
+            "n": 37,
+            "strict": 94.6,
+            "loose": 94.6
+          },
+          "keywords:existence": {
+            "n": 17,
+            "strict": 94.1,
+            "loose": 94.1
+          },
+          "language:response_language": {
+            "n": 31,
+            "strict": 61.3,
+            "loose": 61.3
+          },
+          "length_constraints:number_paragraphs": {
+            "n": 27,
+            "strict": 70.4,
+            "loose": 92.6
+          },
+          "length_constraints:number_sentences": {
+            "n": 52,
+            "strict": 63.5,
+            "loose": 73.1
+          },
+          "length_constraints:number_words": {
+            "n": 45,
+            "strict": 73.3,
+            "loose": 82.2
+          },
+          "punctuation:no_comma": {
+            "n": 64,
+            "strict": 79.7,
+            "loose": 87.5
+          },
+          "startend:end_checker": {
+            "n": 17,
+            "strict": 64.7,
+            "loose": 76.5
+          },
+          "startend:quotation": {
+            "n": 40,
+            "strict": 80.0,
+            "loose": 80.0
+          }
+        }
+      },
+      "diagnostics": {
+        "n_items": 535,
+        "n_scored": 534,
+        "unparsed_rate": 0.0,
+        "truncated_rate": 0.0,
+        "error_rate": 0.0019,
+        "refusal_rate": 0.0,
+        "coverage": 0.9981,
+        "strategies": {
+          "response": 534
+        },
+        "chance_level": 0.0
+      },
+      "breakdown": {}
+    },
+    "zarbulmasal": {
+      "task_version": "1.0",
+      "dataset": "zarbulmasal.json",
+      "dataset_sha256": "dc5cdb83b8b04adf26ac2343e4bc292b6be94a06a50cd9185349da773910a0a5",
+      "max_tokens": 256,
+      "reasoning": "off",
+      "concurrency": 1,
+      "timeout": 300,
+      "options": {},
+      "n_items": 331,
+      "n_scored": 331,
+      "metrics": {
+        "primary": 4.23,
+        "accuracy": 4.23,
+        "ci_low": 2.54,
+        "ci_high": 6.97,
+        "n": 331
+      },
+      "diagnostics": {
+        "n_items": 331,
+        "n_scored": 331,
+        "unparsed_rate": 0.0,
+        "truncated_rate": 0.0,
+        "error_rate": 0.0,
+        "refusal_rate": 0.0,
+        "coverage": 1.0,
+        "strategies": {
+          "last-line": 331
+        },
+        "chance_level": 0.0
+      },
+      "breakdown": {
+        "theme": {
+          "hasharotlar": {
+            "accuracy": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 24.25,
+            "n": 12,
+            "n_items": 12,
+            "coverage": 1.0
+          },
+          "hayvonlar": {
+            "accuracy": 6.25,
+            "ci_low": 1.73,
+            "ci_high": 20.15,
+            "n": 32,
+            "n_items": 32,
+            "coverage": 1.0
+          },
+          "kasb-hunar": {
+            "accuracy": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 20.39,
+            "n": 15,
+            "n_items": 15,
+            "coverage": 1.0
+          },
+          "kiyim-kechak": {
+            "accuracy": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 25.88,
+            "n": 11,
+            "n_items": 11,
+            "coverage": 1.0
+          },
+          "maktab": {
+            "accuracy": 10.0,
+            "ci_low": 1.79,
+            "ci_high": 40.42,
+            "n": 10,
+            "n_items": 10,
+            "coverage": 1.0
+          },
+          "mevalar": {
+            "accuracy": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 22.81,
+            "n": 13,
+            "n_items": 13,
+            "coverage": 1.0
+          },
+          "osmon": {
+            "accuracy": 15.79,
+            "ci_low": 5.52,
+            "ci_high": 37.57,
+            "n": 19,
+            "n_items": 19,
+            "coverage": 1.0
+          },
+          "oziq-ovqat": {
+            "accuracy": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 21.53,
+            "n": 14,
+            "n_items": 14,
+            "coverage": 1.0
+          },
+          "oʻsimliklar": {
+            "accuracy": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 17.59,
+            "n": 18,
+            "n_items": 18,
+            "coverage": 1.0
+          },
+          "qushlar": {
+            "accuracy": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 22.81,
+            "n": 13,
+            "n_items": 13,
+            "coverage": 1.0
+          },
+          "sabzavotlar": {
+            "accuracy": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 16.11,
+            "n": 20,
+            "n_items": 20,
+            "coverage": 1.0
+          },
+          "tabiat": {
+            "accuracy": 4.17,
+            "ci_low": 1.15,
+            "ci_high": 13.98,
+            "n": 48,
+            "n_items": 48,
+            "coverage": 1.0
+          },
+          "tana aʼzolari": {
+            "accuracy": 4.55,
+            "ci_low": 0.81,
+            "ci_high": 21.8,
+            "n": 22,
+            "n_items": 22,
+            "coverage": 1.0
+          },
+          "texnika": {
+            "accuracy": 9.09,
+            "ci_low": 1.62,
+            "ci_high": 37.74,
+            "n": 11,
+            "n_items": 11,
+            "coverage": 1.0
+          },
+          "uy-roʻzgʻor": {
+            "accuracy": 3.17,
+            "ci_low": 0.87,
+            "ci_high": 10.86,
+            "n": 63,
+            "n_items": 63,
+            "coverage": 1.0
+          },
+          "vaqt": {
+            "accuracy": 20.0,
+            "ci_low": 5.67,
+            "ci_high": 50.98,
+            "n": 10,
+            "n_items": 10,
+            "coverage": 1.0
+          }
+        },
+        "difficulty": {
+          "oson": {
+            "accuracy": 11.54,
+            "ci_low": 6.19,
+            "ci_high": 20.5,
+            "n": 78,
+            "n_items": 78,
+            "coverage": 1.0
+          },
+          "oʻrtacha": {
+            "accuracy": 2.25,
+            "ci_low": 0.88,
+            "ci_high": 5.63,
+            "n": 178,
+            "n_items": 178,
+            "coverage": 1.0
+          },
+          "qiyin": {
+            "accuracy": 1.33,
+            "ci_low": 0.24,
+            "ci_high": 7.17,
+            "n": 75,
+            "n_items": 75,
+            "coverage": 1.0
+          }
+        }
+      }
+    },
+    "zarbulmasal_mc": {
+      "task_version": "1.0",
+      "dataset": "zarbulmasal.json",
+      "dataset_sha256": "dc5cdb83b8b04adf26ac2343e4bc292b6be94a06a50cd9185349da773910a0a5",
+      "max_tokens": 256,
+      "reasoning": "off",
+      "concurrency": 1,
+      "timeout": 300,
+      "options": {},
+      "n_items": 331,
+      "n_scored": 331,
+      "metrics": {
+        "primary": 52.87,
+        "accuracy": 52.87,
+        "ci_low": 47.49,
+        "ci_high": 58.18,
+        "n": 331
+      },
+      "diagnostics": {
+        "n_items": 331,
+        "n_scored": 331,
+        "unparsed_rate": 0.0,
+        "truncated_rate": 0.0,
+        "error_rate": 0.0,
+        "refusal_rate": 0.0,
+        "coverage": 1.0,
+        "strategies": {
+          "bare-letter": 331
+        },
+        "chance_level": 0.25,
+        "at_or_below_chance": false
+      },
+      "breakdown": {
+        "theme": {
+          "hasharotlar": {
+            "accuracy": 66.67,
+            "ci_low": 39.06,
+            "ci_high": 86.19,
+            "n": 12,
+            "n_items": 12,
+            "coverage": 1.0
+          },
+          "hayvonlar": {
+            "accuracy": 62.5,
+            "ci_low": 45.25,
+            "ci_high": 77.07,
+            "n": 32,
+            "n_items": 32,
+            "coverage": 1.0
+          },
+          "kasb-hunar": {
+            "accuracy": 26.67,
+            "ci_low": 10.9,
+            "ci_high": 51.95,
+            "n": 15,
+            "n_items": 15,
+            "coverage": 1.0
+          },
+          "kiyim-kechak": {
+            "accuracy": 63.64,
+            "ci_low": 35.38,
+            "ci_high": 84.83,
+            "n": 11,
+            "n_items": 11,
+            "coverage": 1.0
+          },
+          "maktab": {
+            "accuracy": 50.0,
+            "ci_low": 23.66,
+            "ci_high": 76.34,
+            "n": 10,
+            "n_items": 10,
+            "coverage": 1.0
+          },
+          "mevalar": {
+            "accuracy": 46.15,
+            "ci_low": 23.21,
+            "ci_high": 70.86,
+            "n": 13,
+            "n_items": 13,
+            "coverage": 1.0
+          },
+          "osmon": {
+            "accuracy": 52.63,
+            "ci_low": 31.71,
+            "ci_high": 72.67,
+            "n": 19,
+            "n_items": 19,
+            "coverage": 1.0
+          },
+          "oziq-ovqat": {
+            "accuracy": 64.29,
+            "ci_low": 38.76,
+            "ci_high": 83.66,
+            "n": 14,
+            "n_items": 14,
+            "coverage": 1.0
+          },
+          "oʻsimliklar": {
+            "accuracy": 50.0,
+            "ci_low": 29.03,
+            "ci_high": 70.97,
+            "n": 18,
+            "n_items": 18,
+            "coverage": 1.0
+          },
+          "qushlar": {
+            "accuracy": 46.15,
+            "ci_low": 23.21,
+            "ci_high": 70.86,
+            "n": 13,
+            "n_items": 13,
+            "coverage": 1.0
+          },
+          "sabzavotlar": {
+            "accuracy": 40.0,
+            "ci_low": 21.88,
+            "ci_high": 61.34,
+            "n": 20,
+            "n_items": 20,
+            "coverage": 1.0
+          },
+          "tabiat": {
+            "accuracy": 56.25,
+            "ci_low": 42.28,
+            "ci_high": 69.3,
+            "n": 48,
+            "n_items": 48,
+            "coverage": 1.0
+          },
+          "tana aʼzolari": {
+            "accuracy": 59.09,
+            "ci_low": 38.73,
+            "ci_high": 76.74,
+            "n": 22,
+            "n_items": 22,
+            "coverage": 1.0
+          },
+          "texnika": {
+            "accuracy": 54.55,
+            "ci_low": 28.01,
+            "ci_high": 78.73,
+            "n": 11,
+            "n_items": 11,
+            "coverage": 1.0
+          },
+          "uy-roʻzgʻor": {
+            "accuracy": 50.79,
+            "ci_low": 38.76,
+            "ci_high": 62.73,
+            "n": 63,
+            "n_items": 63,
+            "coverage": 1.0
+          },
+          "vaqt": {
+            "accuracy": 50.0,
+            "ci_low": 23.66,
+            "ci_high": 76.34,
+            "n": 10,
+            "n_items": 10,
+            "coverage": 1.0
+          }
+        },
+        "difficulty": {
+          "oson": {
+            "accuracy": 67.95,
+            "ci_low": 56.96,
+            "ci_high": 77.25,
+            "n": 78,
+            "n_items": 78,
+            "coverage": 1.0
+          },
+          "oʻrtacha": {
+            "accuracy": 49.44,
+            "ci_low": 42.18,
+            "ci_high": 56.72,
+            "n": 178,
+            "n_items": 178,
+            "coverage": 1.0
+          },
+          "qiyin": {
+            "accuracy": 45.33,
+            "ci_low": 34.57,
+            "ci_high": 56.55,
+            "n": 75,
+            "n_items": 75,
+            "coverage": 1.0
+          }
+        }
+      }
+    }
+  },
+  "notes": ""
+}

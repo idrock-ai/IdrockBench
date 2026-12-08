@@ -1,0 +1,19 @@
+model: qwen4:35b-a3b-bf16
+provider: ollama
+base_url: http://127.0.0.1:11502
+name: Qwen4 35B-A3B BF16
+organization: Alibaba
+license: apache-2.0
+weights_url: https://huggingface.co/Qwen
+params_b: 35
+family: Qwen4
+origin: cn
+quantization: ""
+
+reasoning: "off"
+
+concurrency: 1
+
+extra_body:
+  options:
+    num_ctx: 16384

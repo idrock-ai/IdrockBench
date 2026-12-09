@@ -143,9 +143,9 @@ function init(root) {
     for (const box of root.querySelectorAll('[data-pick]')) {
       box.checked = picked.has(box.dataset.pick);
       box.disabled = !box.checked && picked.size >= MAX_PICK;
-      box.closest('tr').classList.toggle('sel', box.checked);
+      box.closest('tr').classList.toggle('picked', box.checked);
     }
-    for (const li of items) li.classList.toggle('sel', picked.has(li.dataset.slug));
+    for (const li of items) li.classList.toggle('picked', picked.has(li.dataset.slug));
     document.querySelectorAll('[data-psheet] [data-pick-toggle]').forEach((b) => {
       b.setAttribute('aria-pressed', String(picked.has(b.dataset.pickToggle)));
     });

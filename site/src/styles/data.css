@@ -70,7 +70,7 @@
 .xp[aria-expanded='true'] .ic { transform: rotate(180deg); }
 .lb tbody tr[data-slug] { cursor: pointer; }
 .lb tbody tr[data-slug]:hover td { background: color-mix(in srgb, var(--soft) 55%, var(--card)); }
-.lb tr.sel td { background: color-mix(in srgb, var(--lapt) 50%, var(--card)); }
+.lb tr.picked td { background: color-mix(in srgb, var(--lapt) 50%, var(--card)); }
 .lb tr.open td, .lb tr.exp td { background: color-mix(in srgb, var(--soft) 55%, var(--card)); }
 .lb tr.open td { border-bottom-color: transparent; }
 .lb tr.exp td { height: auto; padding: 2px 16px 16px; white-space: normal; }
@@ -116,7 +116,7 @@
 .prow .pn i { display: block; height: 5px; border-radius: 99px; background: var(--bar); margin-top: 7px; max-width: 100%; }
 .prow .pv { display: grid; justify-items: end; min-width: 3.4em; font-weight: 650; font-variant-numeric: tabular-nums; }
 .prow .pv small { font-size: 11px; font-weight: 600; color: var(--och); }
-.plist li.sel .prow { background: color-mix(in srgb, var(--lapt) 50%, var(--card)); }
+.plist li.picked .prow { background: color-mix(in srgb, var(--lapt) 50%, var(--card)); }
 .empty { padding: 18px 0; color: var(--mut); }
 
 .psheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: 100%; max-height: 85dvh; margin: 0; border: 0; border-radius: 20px 20px 0 0; background: var(--card); color: var(--ink); padding: 8px 20px 20px; box-shadow: var(--shadow-lg); overflow: auto; }
